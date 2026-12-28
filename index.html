@@ -113,9 +113,14 @@ section{padding:75px 0;border-top:1px solid var(--line)}.section-head{display:fl
 </main>
 <footer class="wrap footer"><span>© 2026 NATCAT — ALL RIGHTS RESERVED.</span><span>BUILT IN THE DIGITAL VOID ✵</span></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" id="close">×</button><div class="kicker">Commission request</div><h3>LET'S CREATE.</h3>
-<label>Your name / username</label>
-<input id="client" name="username" placeholder="Your name" required>
-
+<label>Instagram Username / WhatsApp Number</label>
+<input
+  id="client"
+  name="username"
+  type="text"
+  placeholder="@username or WhatsApp number"
+  required
+>
 <label>Commission type</label>
 <select id="type" name="commission_type" required>
   <option value="Bust Up">Bust Up</option>
@@ -131,9 +136,20 @@ placeholder="Tell me about your idea..." required></textarea>
     <span id="holdText">◈ HOLD TO SEND ↗</span>
   </button>
 
+ <div class="hold-area">
+
+  <button class="hold-choice" type="button" id="holdEmail">
+    <span id="emailText">◈ HOLD TO SEND · EMAIL ↗</span>
+  </button>
+
+  <button class="hold-choice" type="button" id="holdWhatsApp">
+    <span id="whatsappText">◈ HOLD TO SEND · WHATSAPP ↗</span>
+  </button>
+
   <p class="hold-hint" id="holdHint">
-    Press and hold for 1 second to send your commission.
+    Press and hold for 1 second to continue.
   </p>
+
 </div>
 </div></div><div class="toast" id="toast">Please fill in your name and brief first.</div>
 <div class="lightbox" id="lightbox"><span>×</span><img id="lightboxImg" src="" alt="Artwork preview"></div>
@@ -160,48 +176,108 @@ const holdButton = document.getElementById('holdSend');
 const holdText = document.getElementById('holdText');
 const holdHint = document.getElementById('holdHint');
 
+const emailButton = document.getElementById('holdEmail');
+const whatsappButton = document.getElementById('holdWhatsApp');
+
+const emailText = document.getElementById('emailText');
+const whatsappText = document.getElementById('whatsappText');
+const holdHint = document.getElementById('holdHint');
+
+const FORMSPREE_URL = "https://formspree.io/f/xzegogpb";
+
+// GANTI DENGAN NOMOR WHATSAPP KAMU
+// Gunakan kode negara, tanpa + atau spasi.
+const MY_WHATSAPP = "628XXXXXXXXXX";
+
 let holdTimer = null;
 let holdStart = 0;
-let holdDone = false;
+let activeButton = null;
 let isSending = false;
 
 const HOLD_DURATION = 1000;
-const FORMSPREE_URL = "https://formspree.io/f/xzegogpb";
 
-function resetHold() {
-  clearInterval(holdTimer);
-  holdTimer = null;
-
-  if (!holdDone) {
-    holdButton.style.setProperty('--hold-progress', '0%');
-    holdText.textContent = '◈ HOLD TO SEND ↗';
-  }
-}
-
-async function sendCommission() {
+function getCommissionData() {
   const client = document.getElementById('client');
   const type = document.getElementById('type');
   const brief = document.getElementById('brief');
 
   if (!client.value.trim() || !brief.value.trim()) {
-    holdHint.textContent = 'Please fill in your name and brief first.';
-    resetHold();
-    return;
+    holdHint.textContent =
+      'Please complete all required fields first.';
+
+    client.reportValidity();
+    return null;
   }
 
+  return {
+    username: client.value.trim(),
+    commission: type.value,
+    brief: brief.value.trim()
+  };
+}
+
+function resetHold() {
+  clearInterval(holdTimer);
+  holdTimer = null;
+
+  if (activeButton) {
+    activeButton.style.setProperty('--hold-progress', '0%');
+  }
+
+  activeButton = null;
+}
+
+function beginHold(button, action) {
   if (isSending) return;
 
-  isSending = true;
-  holdDone = true;
+  const data = getCommissionData();
 
-  holdText.textContent = 'SENDING...';
-  holdHint.textContent = 'Please wait while we send your request.';
+  if (!data) return;
+
+  resetHold();
+
+  activeButton = button;
+  holdStart = Date.now();
+
+  holdTimer = setInterval(() => {
+    const elapsed = Date.now() - holdStart;
+
+    const progress = Math.min(
+      100,
+      elapsed / HOLD_DURATION * 100
+    );
+
+    button.style.setProperty(
+      '--hold-progress',
+      progress + '%'
+    );
+
+    if (elapsed >= HOLD_DURATION) {
+      clearInterval(holdTimer);
+      holdTimer = null;
+      activeButton = null;
+
+      if (action === 'email') {
+        sendToEmail(data);
+      }
+
+      if (action === 'whatsapp') {
+        sendToWhatsApp(data);
+      }
+    }
+  }, 20);
+}
+
+// EMAIL
+async function sendToEmail(data) {
+  isSending = true;
+  emailText.textContent = 'SENDING...';
 
   const formData = new FormData();
 
-  formData.append('username', client.value);
-  formData.append('commission_type', type.value);
-  formData.append('brief', brief.value);
+  formData.append('username', data.username);
+  formData.append('commission_type', data.commission);
+  formData.append('brief', data.brief);
 
   try {
     const response = await fetch(FORMSPREE_URL, {
@@ -212,69 +288,66 @@ async function sendCommission() {
       }
     });
 
-    if (response.ok) {
-      holdText.textContent = '✓ SENT SUCCESSFULLY';
-      holdHint.textContent = 'Your commission request has been sent!';
-
-      client.value = '';
-      brief.value = '';
-
-      setTimeout(() => {
-        modal.classList.remove('open');
-        holdText.textContent = '◈ HOLD TO SEND ↗';
-        holdHint.textContent =
-          'Press and hold for 1 second to send your commission.';
-        holdDone = false;
-        isSending = false;
-      }, 2500);
-
-    } else {
-      throw new Error('Submission failed');
+    if (!response.ok) {
+      throw new Error('Failed');
     }
+
+    emailText.textContent = '✓ EMAIL SENT';
+    holdHint.textContent = 'Your request has been sent!';
 
   } catch (error) {
-    holdText.textContent = '↻ TRY AGAIN';
-    holdHint.textContent = 'Unable to send. Please try again.';
-
-    holdDone = false;
-    isSending = false;
+    emailText.textContent = '↻ TRY AGAIN';
+    holdHint.textContent = 'Unable to send email. Try again.';
   }
+
+  isSending = false;
 }
 
-function beginHold() {
-  if (isSending || holdDone) return;
+// WHATSAPP
+function sendToWhatsApp(data) {
+  const message =
+`✦ NEW COMMISSION REQUEST
+━━━━━━━━━━━━━━━━
 
-  resetHold();
-  holdStart = Date.now();
+Client: ${data.username}
 
-  holdTimer = setInterval(() => {
-    const elapsed = Date.now() - holdStart;
-    const progress = Math.min(100, elapsed / HOLD_DURATION * 100);
+Commission Type: ${data.commission}
 
-    holdButton.style.setProperty(
-      '--hold-progress',
-      progress + '%'
-    );
+Brief:
+${data.brief}
 
-    if (elapsed >= HOLD_DURATION) {
-      clearInterval(holdTimer);
-      holdTimer = null;
-      sendCommission();
-    }
-  }, 20);
+━━━━━━━━━━━━━━━━
+Sent via RENA.exe`;
+
+  const whatsappURL =
+    `https://wa.me/${MY_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, '_blank');
+
+  whatsappText.textContent = '✓ WHATSAPP OPENED';
+  holdHint.textContent =
+    'Review your message and press Send in WhatsApp.';
 }
 
-holdButton.addEventListener('pointerdown', (e) => {
+// BUTTON EVENTS
+emailButton.addEventListener('pointerdown', (e) => {
   e.preventDefault();
-  beginHold();
+  beginHold(emailButton, 'email');
 });
 
-holdButton.addEventListener('pointerup', resetHold);
-holdButton.addEventListener('pointerleave', resetHold);
-holdButton.addEventListener('pointercancel', resetHold);
-
-holdButton.addEventListener('contextmenu', (e) => {
+whatsappButton.addEventListener('pointerdown', (e) => {
   e.preventDefault();
+  beginHold(whatsappButton, 'whatsapp');
+});
+
+[emailButton, whatsappButton].forEach(button => {
+  button.addEventListener('pointerup', resetHold);
+  button.addEventListener('pointerleave', resetHold);
+  button.addEventListener('pointercancel', resetHold);
+
+  button.addEventListener('contextmenu', e => {
+    e.preventDefault();
+  });
 });
 </script>
 </body></html>

@@ -70,7 +70,7 @@ section{padding:75px 0;border-top:1px solid var(--line)}.section-head{display:fl
   <div style="margin-top:34px">
     <div class="kicker">OPTIONAL ADD-ONS</div><h3 style="font:700 23px Syne;margin:10px 0">EXTRAS / ADDITIONAL FEES</h3>
     <div class="extra-list">
-      <div class="extra-item"><span>Extra character</span><b>+80% base price</b></div>
+      <div class="extra-item"><span>Extra character</span><b>+70% base price</b></div>
       <div class="extra-item"><span>Complex background</span><b>+Rp30K–60K</b></div>
       <div class="extra-item"><span>Detailed outfit / props</span><b>+Rp15K–35K</b></div>
       <div class="extra-item"><span>Pet / small companion</span><b>+Rp20K</b></div>
@@ -113,21 +113,35 @@ section{padding:75px 0;border-top:1px solid var(--line)}.section-head{display:fl
 </main>
 <footer class="wrap footer"><span>© 2026 NATCAT — ALL RIGHTS RESERVED.</span><span>BUILT IN THE DIGITAL VOID ✵</span></footer>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" id="close">×</button><div class="kicker">Commission request</div><h3>LET'S CREATE.</h3>
-<label>Your name / username</label><input id="client" placeholder="Your name">
-<label>Commission type</label><select id="type"><option>Bust Up</option><option>Half Body</option><option>Full Body</option></select>
-<label>Brief / character details</label><textarea id="brief" rows="4" placeholder="Tell me about your idea..."></textarea>
+<label>Your name / username</label>
+<input id="client" name="username" placeholder="Your name" required>
+
+<label>Commission type</label>
+<select id="type" name="commission_type" required>
+  <option value="Bust Up">Bust Up</option>
+  <option value="Half Body">Half Body</option>
+  <option value="Full Body">Full Body</option>
+</select>
+
+<label>Brief / character details</label>
+<textarea id="brief" name="brief" rows="4"
+placeholder="Tell me about your idea..." required></textarea>
 <div class="hold-area">
-  <button class="hold-choice" type="button" data-platform="instagram"><span>◈ Hold to confirm · Instagram ↗</span></button>
-  <button class="hold-choice" type="button" data-platform="discord"><span>◈ Hold to confirm · Discord ↗</span></button>
-  <p class="hold-hint">Tekan dan tahan salah satu tombol selama 1 detik untuk membuka kontak artist.</p>
+  <button class="hold-choice" type="button" id="holdSend">
+    <span id="holdText">◈ HOLD TO SEND ↗</span>
+  </button>
+
+  <p class="hold-hint" id="holdHint">
+    Press and hold for 1 second to send your commission.
+  </p>
 </div>
 </div></div><div class="toast" id="toast">Please fill in your name and brief first.</div>
 <div class="lightbox" id="lightbox"><span>×</span><img id="lightboxImg" src="" alt="Artwork preview"></div>
 <script>
-/* GANTI username/link ini dengan akun milikmu sebelum website dipublikasikan. */
+
 const CONTACT_LINKS = {
   instagram: "https://instagram.com/b0mbduar",
-  discord: "https://discordapp.com/users/1389288966980894813"
+  discord: "https://discord.com/users/1389288966980894813"
 };
 const modal=document.getElementById('modal'),type=document.getElementById('type');
 document.getElementById('openForm').onclick=()=>modal.classList.add('open');
@@ -142,43 +156,125 @@ document.querySelectorAll('.art img').forEach(img=>img.addEventListener('click',
 lightbox.addEventListener('click',()=>lightbox.classList.remove('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');lightbox.classList.remove('open')}});
 
-let holdTimer=null,holdStart=0,holdButton=null,holdDone=false;
-const HOLD_DURATION=1000;
-function resetHold(){
-  if(holdTimer)clearTimeout(holdTimer);
-  holdTimer=null;
-  if(holdButton&&!holdDone)holdButton.style.setProperty('--hold-progress','0%');
-  holdButton=null;holdDone=false;
+const holdButton = document.getElementById('holdSend');
+const holdText = document.getElementById('holdText');
+const holdHint = document.getElementById('holdHint');
+
+let holdTimer = null;
+let holdStart = 0;
+let holdDone = false;
+let isSending = false;
+
+const HOLD_DURATION = 1000;
+const FORMSPREE_URL = "https://formspree.io/f/xzegogpb";
+
+function resetHold() {
+  clearInterval(holdTimer);
+  holdTimer = null;
+
+  if (!holdDone) {
+    holdButton.style.setProperty('--hold-progress', '0%');
+    holdText.textContent = '◈ HOLD TO SEND ↗';
+  }
 }
-function beginHold(button){
-  if(holdTimer)clearTimeout(holdTimer);
-  holdButton=button;holdDone=false;holdStart=Date.now();
-  button.style.setProperty('--hold-progress','0%');
-  const tick=()=>{
-    if(!holdButton)return;
-    const elapsed=Date.now()-holdStart;
-    button.style.setProperty('--hold-progress',Math.min(100,elapsed/HOLD_DURATION*100)+'%');
-    if(elapsed>=HOLD_DURATION){
-      holdDone=true;button.classList.add('confirmed');
-      const platform=button.dataset.platform,target=CONTACT_LINKS[platform];
-      if(!target||target.includes('yourusername')||target.includes('000000000000000000')){
-        alert('Ganti link '+platform+' pada CONTACT_LINKS di bagian script terlebih dahulu.');
-      }else{
-        window.open(target,'_blank','noopener,noreferrer');
+
+async function sendCommission() {
+  const client = document.getElementById('client');
+  const type = document.getElementById('type');
+  const brief = document.getElementById('brief');
+
+  if (!client.value.trim() || !brief.value.trim()) {
+    holdHint.textContent = 'Please fill in your name and brief first.';
+    resetHold();
+    return;
+  }
+
+  if (isSending) return;
+
+  isSending = true;
+  holdDone = true;
+
+  holdText.textContent = 'SENDING...';
+  holdHint.textContent = 'Please wait while we send your request.';
+
+  const formData = new FormData();
+
+  formData.append('username', client.value);
+  formData.append('commission_type', type.value);
+  formData.append('brief', brief.value);
+
+  try {
+    const response = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
       }
-      resetHold();
-    }else holdTimer=setTimeout(tick,25);
-  };
-  holdTimer=setTimeout(tick,25);
+    });
+
+    if (response.ok) {
+      holdText.textContent = '✓ SENT SUCCESSFULLY';
+      holdHint.textContent = 'Your commission request has been sent!';
+
+      client.value = '';
+      brief.value = '';
+
+      setTimeout(() => {
+        modal.classList.remove('open');
+        holdText.textContent = '◈ HOLD TO SEND ↗';
+        holdHint.textContent =
+          'Press and hold for 1 second to send your commission.';
+        holdDone = false;
+        isSending = false;
+      }, 2500);
+
+    } else {
+      throw new Error('Submission failed');
+    }
+
+  } catch (error) {
+    holdText.textContent = '↻ TRY AGAIN';
+    holdHint.textContent = 'Unable to send. Please try again.';
+
+    holdDone = false;
+    isSending = false;
+  }
 }
-document.querySelectorAll('.hold-choice').forEach(button=>{
-  button.addEventListener('pointerdown',e=>{e.preventDefault();beginHold(button)});
-  button.addEventListener('pointerup',()=>{if(!holdDone)resetHold()});
-  button.addEventListener('pointerleave',()=>{if(!holdDone)resetHold()});
-  button.addEventListener('pointercancel',resetHold);
-  button.addEventListener('contextmenu',e=>e.preventDefault());
-  button.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();beginHold(button)}});
-  button.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){if(!holdDone)resetHold()}});
+
+function beginHold() {
+  if (isSending || holdDone) return;
+
+  resetHold();
+  holdStart = Date.now();
+
+  holdTimer = setInterval(() => {
+    const elapsed = Date.now() - holdStart;
+    const progress = Math.min(100, elapsed / HOLD_DURATION * 100);
+
+    holdButton.style.setProperty(
+      '--hold-progress',
+      progress + '%'
+    );
+
+    if (elapsed >= HOLD_DURATION) {
+      clearInterval(holdTimer);
+      holdTimer = null;
+      sendCommission();
+    }
+  }, 20);
+}
+
+holdButton.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  beginHold();
+});
+
+holdButton.addEventListener('pointerup', resetHold);
+holdButton.addEventListener('pointerleave', resetHold);
+holdButton.addEventListener('pointercancel', resetHold);
+
+holdButton.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
 });
 </script>
 </body></html>

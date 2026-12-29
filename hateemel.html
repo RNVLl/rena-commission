@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>† ALYA NIRMALA † — Art Commission // Cybersigilism × Dark Grunge</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Syne, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        voidBlack: '#070709',
+                        charcoalGrunge: '#111115',
+                        abyssPanel: '#16161C',
+                        chromeLight: '#E4E4E7',
+                        chromeSilver: '#A1A1AA',
+                        bloodCrimson: '#DC2626',
+                        crimsonBright: '#EF4444',
+                        cyberCyan: '#06B6D4',
+                        cyberCyanLight: '#22D3EE',
+                    },
+                    fontFamily: {
+                        sigil: ['"Cinzel Decorative"', 'serif'],
+                        display: ['"Syne"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --void: #070709;
+            --charcoal: #111115;
+            --chrome: #e4e4e7;
+            --crimson: #dc2626;
+            --cyan: #06b6d4;
+        }
+
+        body {
+            background-color: var(--void);
+            color: var(--chrome);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Subtle SVG Noise Grain Overlay */
+        .grunge-noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.048;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Faint Grid Lines & Atmospheric Glow */
+        .abyss-grid {
+            background-image:
+                radial-gradient(circle at 50% 15%, rgba(220, 38, 38, 0.11) 0%, transparent 50%),
+                radial-gradient(circle at 85% 65%, rgba(6, 182, 212, 0.07) 0%, transparent 45%),
+                linear-gradient(to right, rgba(228, 228, 231, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(228, 228, 231, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+
+        /* Liquid Chrome Text Effect */
+        .chrome-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 45%, #52525B 52%, #E4E4E7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 14px rgba(228, 228, 231, 0.18));
+        }
+
+        /* Chamfered / Clipped Polygon Borders */
+        .clip-cyber {
+            clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+        }
+        .clip-cyber-sm {
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+        }
+
+        /* Scanline Hover Overlay */
+        .scanlines {
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 2px,
+                rgba(6, 182, 212, 0.08) 3px,
+                rgba(0, 0, 0, 0.35) 4px
+            );
+        }
+
+        /* Interactive Cyber Button: Magnetic + Sheen + Ripple */
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            will-change: transform;
+        }
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -135%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: skewX(-24deg);
+            transition: left 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .cyber-btn:hover::before {
+            left: 155%;
+        }
+
+        /* Click Ripple Shockwave */
+        .btn-ripple {
+            position: absolute;
+            transform: scale(0) rotate(45deg);
+            animation: cyberShockwave 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(220, 38, 38, 0.45) 55%, transparent 80%);
+            pointer-events: none;
+            z-index: 3;
+        }
+        @keyframes cyberShockwave {
+            to {
+                transform: scale(4.2) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tier Card Hover Glow & Scanline Reveal */
+        .tier-card:hover {
+            box-shadow: 0 0 32px rgba(220, 38, 38, 0.18), inset 0 0 20px rgba(6, 182, 212, 0.06);
+        }
+        .tier-card:hover .tier-scanline {
+            opacity: 0.85;
+        }
+        .tier-card:hover .sigil-art-svg {
+            transform: scale(1.06);
+            filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.45));
+        }
+
+        /* Slow Breathing Sigil Rotation */
+        @keyframes sigilBreath {
+            0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.14; }
+            50% { transform: translate(-50%, -50%) scale(1.04) rotate(4deg); opacity: 0.24; }
+        }
+        .animate-sigil {
+            animation: sigilBreath 14s ease-in-out infinite;
+        }
+
+        /* Accordion Smooth Transition */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 260px;
+            opacity: 1;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+            color: #dc2626;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #070709; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border: 1px solid #dc2626; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+    </style>
+</head>
+<body class="abyss-grid font-display antialiased selection:bg-bloodCrimson selection:text-white">
+
+    <!-- SVG Noise Grain Overlay -->
+    <div class="grunge-noise"></div>
+
+    <!-- 1. TOP TELEMETRY BAR & NAVIGATION -->
+    <div class="bg-charcoalGrunge/95 border-b border-white/10 text-[11px] font-mono tracking-wider py-2 px-4 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-2 text-crimsonBright font-bold">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimsonBright opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-bloodCrimson"></span>
+                    </span>
+                    COMMISSION STATUS: OPEN [3/5 SLOTS]
+                </span>
+                <span class="hidden md:inline text-chromeSilver/40">|</span>
+                <span id="cursor-telemetry" class="hidden md:inline text-chromeSilver/70">POS: [0000, 0000]</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- Web Audio API SFX Toggle Button -->
+                <button id="audio-toggle-btn" onclick="toggleSoundFX()" class="cyber-btn clip-cyber-sm px-3 py-1 bg-abyssPanel border border-white/20 hover:border-cyberCyan text-chromeLight flex items-center gap-2 text-[11px] font-mono cursor-pointer" title="Aktifkan/Matikan Efek Suara Mekanikal">
+                    <span id="audio-led" class="w-2 h-2 rounded-full bg-chromeSilver/40 transition-all"></span>
+                    <span id="audio-label">SFX: OFF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-[37px] z-40 bg-voidBlack/85 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Sigil -->
+                <a href="#top" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 flex items-center justify-center bg-charcoalGrunge border border-white/25 group-hover:border-bloodCrimson transition-colors clip-cyber-sm">
+                        <svg class="w-7 h-7 text-chromeLight group-hover:text-crimsonBright transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M32 3 L37 22 L59 17 L41 32 L59 47 L37 42 L32 61 L27 42 L5 47 L23 32 L5 17 L27 22 Z"/>
+                            <circle cx="32" cy="32" r="4.5" fill="#dc2626" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-sigil text-lg sm:text-xl font-black tracking-widest chrome-text block leading-none">ALYA NIRMALA</span>
+                        <span class="font-mono text-[10px] tracking-[0.2em] text-chromeSilver/70 uppercase block mt-1">† Commission Terminal †</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-2 font-mono text-xs">
+                    <a href="#pricelist" data-scramble="PRICELIST" class="cyber-btn magnetic-btn px-4 py-2 text-chromeSilver hover:text-white border border-transparent hover:border-white/20">
+                        <span class="btn-text">PRICELIST</span>
+                    </a>
+                    <a href="#traditional-archive" data-scramble="ARSIP" class="cyber-btn magnetic-btn px-4 py-2 text-chromeSilver hover:text-white border border-transparent hover:border-white/20">
+                        <span class="btn-text">ARSIP</span>
+                    </a>
+                    <a href="#do-dont" data-scramble="DO / DONT" class="cyber-btn magnetic-btn px-4 py-2 text-chromeSilver hover:text-white border border-transparent hover:border-white/20">
+                        <span class="btn-text">DO / DONT</span>
+                    </a>
+                    <a href="#tc" data-scramble="T&C" class="cyber-btn magnetic-btn px-4 py-2 text-chromeSilver hover:text-white border border-transparent hover:border-white/20">
+                        <span class="btn-text">T&amp;C</span>
+                    </a>
+                    <a href="#order" data-scramble="ORDER" class="cyber-btn magnetic-btn clip-cyber-sm ml-2 px-5 py-2.5 bg-bloodCrimson hover:bg-crimsonBright text-white font-bold border border-red-400/50 shadow-[0_0_20px_rgba(220,38,38,0.35)]">
+                        <span class="btn-text">† ORDER</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden cyber-btn clip-cyber-sm p-2.5 bg-charcoalGrunge border border-white/25 text-chromeLight" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoalGrunge border-b border-white/15 px-4 pt-3 pb-6 space-y-2 font-mono text-xs">
+            <a href="#pricelist" class="mobile-link block py-2.5 px-3 border border-white/10 hover:border-cyberCyan text-chromeLight">[01] PRICELIST</a>
+            <a href="#traditional-archive" class="mobile-link block py-2.5 px-3 border border-white/10 hover:border-cyberCyan text-chromeLight">[02] ARSIP TRADISIONAL</a>
+            <a href="#do-dont" class="mobile-link block py-2.5 px-3 border border-white/10 hover:border-cyberCyan text-chromeLight">[03] DO / DONT</a>
+            <a href="#tc" class="mobile-link block py-2.5 px-3 border border-white/10 hover:border-cyberCyan text-chromeLight">[04] T&amp;C</a>
+            <a href="#order" class="mobile-link block py-3 px-4 text-center bg-bloodCrimson text-white font-bold clip-cyber-sm">† ORDER SEKARANG †</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="top" class="relative pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden border-b border-white/10">
+        <!-- Giant Cybersigilism Background Ornament -->
+        <svg class="pointer-events-none absolute top-1/2 left-1/2 w-[620px] h-[620px] sm:w-[860px] sm:h-[860px] text-chromeSilver animate-sigil" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+            <g stroke-width="0.9">
+                <path d="M200 8 L213 122 L298 52 L238 152 L384 138 L252 192 L392 200 L252 208 L384 262 L238 248 L298 348 L213 278 L200 392 L187 278 L102 348 L162 248 L16 262 L148 208 L8 200 L148 192 L16 138 L162 152 L102 52 L187 122 Z"/>
+                <path d="M200 42 C236 118, 282 164, 358 200 C282 236, 236 282, 200 358 C164 282, 118 236, 42 200 C118 164, 164 118, 200 42 Z" stroke-width="1.3"/>
+                <circle cx="200" cy="200" r="64" stroke-dasharray="4 6"/>
+                <circle cx="200" cy="200" r="122" stroke-dasharray="2 10"/>
+                <path d="M135 135 L265 265 M265 135 L135 265" stroke-width="0.6"/>
+            </g>
+        </svg>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 bg-charcoalGrunge/90 border border-white/20 clip-cyber-sm font-mono text-[11px] sm:text-xs mb-7">
+                <span class="text-crimsonBright">⌖</span>
+                <span class="text-chromeSilver tracking-widest uppercase">DIGITAL &amp; TRADITIONAL ART COMMISSION // CYBERSIGILISM EDITION</span>
+            </div>
+
+            <h1 class="font-sigil text-4xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-wide mb-6">
+                <span class="chrome-text block">ALYA NIRMALA</span>
+                <span class="text-white text-2xl sm:text-4xl lg:text-5xl block mt-3 font-display font-extrabold tracking-tight">
+                    UKIR <span class="text-bloodCrimson italic">KARAKTERMU</span> DALAM ESTETIKA KELAM
+                </span>
+            </h1>
+
+            <p class="text-chromeSilver/85 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+                Layanan komisi ilustrasi custom bergaya <strong>Cybersigilism × Dark Grunge</strong> untuk Original Character (OC), Fanart, Cover Musik, dan Koleksi Fisik. Presisi tajam, kontras ekstrem, dan karakter penuh jiwa.
+            </p>
+
+            <!-- Hero Interactive CTA Buttons -->
+            <div class="flex flex-wrap justify-center items-center gap-4 mb-14">
+                <a href="#pricelist" data-scramble="LIHAT PRICELIST" class="cyber-btn magnetic-btn clip-cyber px-8 py-4 bg-chromeLight hover:bg-white text-voidBlack font-mono font-bold text-xs sm:text-sm tracking-wider flex items-center gap-3 shadow-[0_0_25px_rgba(228,228,231,0.22)]">
+                    <span class="w-2 h-2 bg-bloodCrimson"></span>
+                    <span class="btn-text">LIHAT PRICELIST</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#order" data-scramble="PESAN SEKARANG" class="cyber-btn magnetic-btn clip-cyber px-8 py-4 bg-bloodCrimson hover:bg-crimsonBright text-white font-mono font-bold text-xs sm:text-sm tracking-wider border border-red-400/50 flex items-center gap-3 shadow-[0_0_28px_rgba(220,38,38,0.38)]">
+                    <span>†</span>
+                    <span class="btn-text">PESAN SEKARANG</span>
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Live Slot Tracker Terminal Bar -->
+            <div class="max-w-xl mx-auto bg-charcoalGrunge/90 border border-white/20 p-4 sm:p-5 clip-cyber text-left font-mono">
+                <div class="flex justify-between items-center text-[11px] sm:text-xs mb-2.5">
+                    <span class="text-chromeLight font-bold flex items-center gap-2">
+                        <span class="w-2 h-2 bg-cyberCyan"></span>
+                        LIVE_SLOT_TRACKER // BATCH_01
+                    </span>
+                    <span class="text-crimsonBright font-bold">3 / 5 SLOT TERISI</span>
+                </div>
+                <!-- Segmented Progress Bar -->
+                <div class="grid grid-cols-5 gap-2 mb-2.5">
+                    <div class="h-3 bg-bloodCrimson shadow-[0_0_10px_rgba(220,38,38,0.5)]"></div>
+                    <div class="h-3 bg-bloodCrimson shadow-[0_0_10px_rgba(220,38,38,0.5)]"></div>
+                    <div class="h-3 bg-bloodCrimson shadow-[0_0_10px_rgba(220,38,38,0.5)]"></div>
+                    <div class="h-3 bg-abyssPanel border border-dashed border-cyberCyan/60 animate-pulse"></div>
+                    <div class="h-3 bg-abyssPanel border border-dashed border-cyberCyan/60 animate-pulse"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-chromeSilver/70">
+                    <span>STATUS: 2 SLOT TERSISA</span>
+                    <span>EST. ANTREAN: 3–14 HARI KERJA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAGGED SIGIL DIVIDER -->
+    <div class="py-2.5 bg-charcoalGrunge border-b border-white/10 overflow-hidden select-none">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between text-chromeSilver/40 font-mono text-[11px] tracking-[0.35em]">
+            <span>†‡§∆</span>
+            <span class="hidden sm:inline">CHIBI // BUST UP // HALF BODY // FULL BODY</span>
+            <span>⌖</span>
+            <span class="hidden md:inline">CYBERSIGILISM × DARK GRUNGE</span>
+            <span>∆§‡†</span>
+        </div>
+    </div>
+
+    <!-- 3. PRICELIST SECTION -->
+    <section id="pricelist" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="font-mono text-xs text-crimsonBright tracking-widest mb-2 flex items-center gap-2">
+                        <span>[01 // PRICELIST]</span>
+                        <span class="h-[1px] w-12 bg-bloodCrimson"></span>
+                    </div>
+                    <h2 class="font-sigil text-3xl sm:text-4xl lg:text-5xl font-black chrome-text">
+                        DAFTAR HARGA KOMISI
+                    </h2>
+                    <p class="text-chromeSilver/75 text-sm mt-2">
+                        Pilih medium &amp; tingkat detail untuk melihat estimasi harga secara langsung pada kartu tier.
+                    </p>
+                </div>
+
+                <!-- Interactive Switchers: Medium & Style -->
+                <div class="flex flex-wrap gap-3 font-mono text-xs">
+                    <!-- Style Switcher -->
+                    <div class="inline-flex p-1 bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                <!-- Interactive Switchers: Digital Only & Style -->
+                <div class="flex flex-wrap gap-3 font-mono text-xs items-center">
+                    <!-- Style Switcher (Digital Only) -->
+                    <div class="inline-flex p-1 bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                        <button onclick="setPricelistStyle('full')" data-pstyle="full" class="pstyle-btn cyber-btn px-3.5 py-2 bg-bloodCrimson text-white font-bold clip-cyber-sm cursor-pointer">
+                            FULL RENDER
+                        </button>
+                        <button onclick="setPricelistStyle('flat')" data-pstyle="flat" class="pstyle-btn cyber-btn px-3.5 py-2 text-chromeSilver hover:text-white clip-cyber-sm cursor-pointer">
+                            FLAT COLOR
+                        </button>
+                        <button onclick="setPricelistStyle('sketch')" data-pstyle="sketch" class="pstyle-btn cyber-btn px-3.5 py-2 text-chromeSilver hover:text-white clip-cyber-sm cursor-pointer">
+                            SKETCH
+                        </button>
+                    </div>
+                    <!-- Locked Medium Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2.5 bg-voidBlack border border-cyberCyan/50 text-cyberCyan font-bold clip-cyber-sm">
+                        <span class="w-1.5 h-1.5 bg-cyberCyan rounded-full"></span>
+                        <span>DIGITAL ART ONLY</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Main Commission Tier Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+                <!-- TIER 1: CHIBI -->
+                <article class="tier-card bg-charcoalGrunge/90 border border-dashed border-white/25 hover:border-cyberCyan clip-cyber flex flex-col justify-between transition-all duration-300 relative group">
+                    <div>
+                        <div class="px-4 py-2.5 bg-voidBlack border-b border-white/10 flex justify-between items-center font-mono text-[10px]">
+                            <span class="text-cyberCyan font-bold">TIER_01 // MINI</span>
+                            <span class="text-chromeSilver/70">EST. 3–5 HARI</span>
+                        </div>
+                        <!-- Stylized Cybersigil Art Frame Preview -->
+                        <div class="relative aspect-[4/3] bg-voidBlack overflow-hidden flex items-center justify-center border-b border-white/10">
+                            <svg class="sigil-art-svg w-32 h-32 text-chromeLight/90 transition-all duration-500" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M60 10 L66 28 L86 24 L72 40 L90 52 L70 56 L60 76 L50 56 L30 52 L48 40 L34 24 L54 28 Z" stroke="#06b6d4" opacity="0.6"/>
+                                <circle cx="60" cy="48" r="18" fill="#111115" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M46 42 L38 26 L54 34 M74 42 L82 26 L66 34" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <circle cx="53" cy="48" r="2.5" fill="#dc2626" stroke="none"/>
+                                <circle cx="67" cy="48" r="2.5" fill="#dc2626" stroke="none"/>
+                                <path d="M48 70 Q60 64 72 70 L76 96 L44 96 Z" fill="#16161c" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <path d="M56 76 L60 88 L64 76" stroke="#dc2626" stroke-width="1.5"/>
+                            </svg>
+                            <div class="tier-scanline scanlines absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                            <span class="absolute bottom-2 right-2 font-mono text-[9px] px-1.5 py-0.5 bg-voidBlack/90 border border-white/15 text-chromeSilver/80">1:1 / 2000px</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-sigil text-xl font-black text-white tracking-wide">CHIBI</h3>
+                            <p class="font-mono text-2xl font-bold text-cyberCyan mt-2" id="price-chibi">Rp 75.000</p>
+                            <p class="text-xs text-chromeSilver/80 mt-2 leading-relaxed">
+                                Gaya mini imut bernuansa dark-grunge. Cocok untuk avatar Discord, stiker, emote, atau gantungan kunci.
+                            </p>
+                            <ul class="mt-4 pt-4 border-t border-white/10 space-y-1.5 font-mono text-[11px] text-chromeSilver">
+                                <li>+ Head to Toe mini proporsi</li>
+                                <li>+ Latar transparan / sigil simpel</li>
+                                <li>+ 3x revisi minor (sketsa)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="selectTierAndOrder('chibi')" data-scramble="PILIH TIER INI" class="cyber-btn magnetic-btn clip-cyber-sm w-full py-3 bg-abyssPanel hover:bg-cyberCyan text-chromeLight hover:text-voidBlack border border-white/25 hover:border-cyberCyan font-mono font-bold text-xs cursor-pointer">
+                            <span class="btn-text">PILIH TIER INI</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 2: BUST UP -->
+                <article class="tier-card bg-charcoalGrunge/90 border border-dashed border-white/25 hover:border-white/70 clip-cyber flex flex-col justify-between transition-all duration-300 relative group">
+                    <div>
+                        <div class="px-4 py-2.5 bg-voidBlack border-b border-white/10 flex justify-between items-center font-mono text-[10px]">
+                            <span class="text-chromeLight font-bold">TIER_02 // PORTRAIT</span>
+                            <span class="text-chromeSilver/70">EST. 5–7 HARI</span>
+                        </div>
+                        <div class="relative aspect-[4/3] bg-voidBlack overflow-hidden flex items-center justify-center border-b border-white/10">
+                            <svg class="sigil-art-svg w-32 h-32 text-chromeLight/90 transition-all duration-500" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M60 6 L64 26 L94 18 L72 38 L108 42 L74 52 L98 76 L68 62 L60 112 L52 62 L22 76 L46 52 L12 42 L48 38 L26 18 L56 26 Z" stroke="#a1a1aa" stroke-width="0.8" opacity="0.5"/>
+                                <circle cx="60" cy="44" r="15" fill="#111115" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M40 94 L46 66 L74 66 L80 94 Z" fill="#16161c" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M55 66 L60 78 L65 66" stroke="#dc2626" stroke-width="2"/>
+                                <path d="M48 36 L72 36" stroke="#dc2626" stroke-width="1.5"/>
+                            </svg>
+                            <div class="tier-scanline scanlines absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                            <span class="absolute bottom-2 right-2 font-mono text-[9px] px-1.5 py-0.5 bg-voidBlack/90 border border-white/15 text-chromeSilver/80">4:5 / 3000px</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-sigil text-xl font-black text-white tracking-wide">BUST UP</h3>
+                            <p class="font-mono text-2xl font-bold text-white mt-2" id="price-bust">Rp 120.000</p>
+                            <p class="text-xs text-chromeSilver/80 mt-2 leading-relaxed">
+                                Fokus ekspresi wajah dari kepala hingga dada. Ideal untuk foto profil, kartu karakter, atau badge stream.
+                            </p>
+                            <ul class="mt-4 pt-4 border-t border-white/10 space-y-1.5 font-mono text-[11px] text-chromeSilver">
+                                <li>+ Detail wajah &amp; mata tajam</li>
+                                <li>+ Ornamen sigil krom di sekitar</li>
+                                <li>+ File PNG HD (300 DPI)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="selectTierAndOrder('bust')" data-scramble="PILIH TIER INI" class="cyber-btn magnetic-btn clip-cyber-sm w-full py-3 bg-abyssPanel hover:bg-chromeLight text-chromeLight hover:text-voidBlack border border-white/25 hover:border-white font-mono font-bold text-xs cursor-pointer">
+                            <span class="btn-text">PILIH TIER INI</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 3: HALF BODY (MOST POPULAR) -->
+                <article class="tier-card bg-charcoalGrunge border-2 border-bloodCrimson clip-cyber flex flex-col justify-between transition-all duration-300 relative group shadow-[0_0_28px_rgba(220,38,38,0.18)]">
+                    <div>
+                        <div class="px-4 py-2.5 bg-bloodCrimson/20 border-b border-bloodCrimson/40 flex justify-between items-center font-mono text-[10px]">
+                            <span class="text-crimsonBright font-bold">TIER_03 // FAVORIT</span>
+                            <span class="text-white">EST. 7–10 HARI</span>
+                        </div>
+                        <div class="relative aspect-[4/3] bg-voidBlack overflow-hidden flex items-center justify-center border-b border-bloodCrimson/30">
+                            <svg class="sigil-art-svg w-32 h-32 text-chromeLight transition-all duration-500" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="60,8 106,60 60,112 14,60" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+                                <circle cx="60" cy="30" r="11" fill="#111115" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M44 46 L76 46 L82 96 L38 96 Z" fill="#16161c" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M44 48 L24 72 M76 48 L96 72" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M52 54 L60 72 L68 54" stroke="#dc2626" stroke-width="2"/>
+                                <line x1="20" y1="60" x2="100" y2="60" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+                            </svg>
+                            <div class="tier-scanline scanlines absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                            <span class="absolute top-2 left-2 font-mono text-[9px] px-2 py-0.5 bg-bloodCrimson text-white font-bold">POPULAR</span>
+                            <span class="absolute bottom-2 right-2 font-mono text-[9px] px-1.5 py-0.5 bg-voidBlack/90 border border-bloodCrimson/40 text-crimsonBright">3:4 / 4000px</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-sigil text-xl font-black text-white tracking-wide">HALF BODY</h3>
+                            <p class="font-mono text-2xl font-bold text-crimsonBright mt-2" id="price-half">Rp 180.000</p>
+                            <p class="text-xs text-chromeSilver/85 mt-2 leading-relaxed">
+                                Kepala sampai pinggang atau paha atas. Seimbang untuk menonjolkan detail kostum, pose tangan, dan aksesori.
+                            </p>
+                            <ul class="mt-4 pt-4 border-t border-white/15 space-y-1.5 font-mono text-[11px] text-chromeLight">
+                                <li>+ Detail outfit &amp; pose tangan</li>
+                                <li>+ Pencahayaan kontras dramatis</li>
+                                <li>+ Bonus versi latar transparan</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="selectTierAndOrder('half')" data-scramble="PILIH TIER INI" class="cyber-btn magnetic-btn clip-cyber-sm w-full py-3.5 bg-bloodCrimson hover:bg-crimsonBright text-white font-mono font-bold text-xs cursor-pointer shadow-[0_0_18px_rgba(220,38,38,0.4)]">
+                            <span class="btn-text">† PILIH TIER INI</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 4: FULL BODY -->
+                <article class="tier-card bg-charcoalGrunge/90 border border-dashed border-white/25 hover:border-bloodCrimson clip-cyber flex flex-col justify-between transition-all duration-300 relative group">
+                    <div>
+                        <div class="px-4 py-2.5 bg-voidBlack border-b border-white/10 flex justify-between items-center font-mono text-[10px]">
+                            <span class="text-crimsonBright font-bold">TIER_04 // COMPLETE</span>
+                            <span class="text-chromeSilver/70">EST. 10–14 HARI</span>
+                        </div>
+                        <div class="relative aspect-[4/3] bg-voidBlack overflow-hidden flex items-center justify-center border-b border-white/10">
+                            <svg class="sigil-art-svg w-32 h-32 text-chromeLight/90 transition-all duration-500" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M60 4 L60 116 M18 32 L102 88 M102 32 L18 88" stroke="#a1a1aa" stroke-width="0.7" opacity="0.45"/>
+                                <circle cx="60" cy="20" r="8" fill="#111115" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M50 32 L70 32 L74 62 L46 62 Z" fill="#16161c" stroke="#e4e4e7" stroke-width="1.8"/>
+                                <path d="M50 34 L32 54 M70 34 L88 54" stroke="#e4e4e7" stroke-width="1.8"/>
+                                <path d="M52 62 L44 106 M68 62 L76 106" stroke="#e4e4e7" stroke-width="2"/>
+                                <path d="M40 106 L80 106" stroke="#dc2626" stroke-width="1.5"/>
+                            </svg>
+                            <div class="tier-scanline scanlines absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+                            <span class="absolute bottom-2 right-2 font-mono text-[9px] px-1.5 py-0.5 bg-voidBlack/90 border border-white/15 text-chromeSilver/80">A3 / 5000px</span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-sigil text-xl font-black text-white tracking-wide">FULL BODY</h3>
+                            <p class="font-mono text-2xl font-bold text-white mt-2" id="price-full">Rp 250.000</p>
+                            <p class="text-xs text-chromeSilver/80 mt-2 leading-relaxed">
+                                Seluruh tubuh dengan pose dinamis dan siluet penuh. Terbaik untuk character sheet, poster, atau key visual.
+                            </p>
+                            <ul class="mt-4 pt-4 border-t border-white/10 space-y-1.5 font-mono text-[11px] text-chromeSilver">
+                                <li>+ Pose dinamis &amp; desain penuh</li>
+                                <li>+ Efek cybersigilism atmosferik</li>
+                                <li>+ Resolusi cetak besar (300 DPI)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="selectTierAndOrder('full')" data-scramble="PILIH TIER INI" class="cyber-btn magnetic-btn clip-cyber-sm w-full py-3 bg-abyssPanel hover:bg-bloodCrimson text-chromeLight hover:text-white border border-white/25 hover:border-bloodCrimson font-mono font-bold text-xs cursor-pointer">
+                            <span class="btn-text">PILIH TIER INI</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Add-ons Strip -->
+            <div class="bg-charcoalGrunge/90 border border-white/15 p-5 sm:p-6 clip-cyber font-mono">
+                <div class="flex items-center gap-2 text-xs text-cyberCyan font-bold mb-4">
+                    <i data-lucide="plus-square" class="w-4 h-4"></i>
+                    <span>MODIFIKASI &amp; ADD-ONS TAMBAHAN</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="p-3 bg-voidBlack border border-dashed border-white/15">
+                        <span class="text-white font-bold block">+ KARAKTER TAMBAHAN</span>
+                        <span class="text-crimsonBright">+80% dari harga tier</span>
+                    </div>
+                    <div class="p-3 bg-voidBlack border border-dashed border-white/15">
+                        <span class="text-white font-bold block">+ BACKGROUND KOMPLEKS</span>
+                        <span class="text-cyberCyan">Rp 50.000 – Rp 150.000</span>
+                    </div>
+                    <div class="p-3 bg-voidBlack border border-dashed border-white/15">
+                        <span class="text-white font-bold block">+ COMMERCIAL USE</span>
+                        <span class="text-crimsonBright">2× total harga komisi</span>
+                    </div>
+                    <div class="p-3 bg-voidBlack border border-dashed border-bloodCrimson/40">
+                        <span class="text-crimsonBright font-bold block">× KARYA TRADISIONAL</span>
+                        <span class="text-chromeSilver">Tidak open komisi / arsip pribadi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5. TRADITIONAL ART ARCHIVE (NOT FOR SALE / NO RENDERING STYLE EXAMPLES) -->
+    <section id="traditional-archive" class="py-24 bg-voidBlack border-t border-white/10 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="font-mono text-xs text-chromeSilver tracking-widest mb-2 flex items-center gap-2">
+                        <span>[02 // PHYSICAL_ARCHIVE]</span>
+                        <span class="h-[1px] w-12 bg-chromeSilver/40"></span>
+                    </div>
+                    <h2 class="font-sigil text-3xl sm:text-4xl font-black text-white">
+                        ARSIP KARYA TRADISIONAL
+                    </h2>
+                    <p class="text-chromeSilver/75 text-sm mt-2 max-w-2xl">
+                        Kumpulan catatan eksperimen fisik menggunakan tinta, pensil, dan kertas. Ditampilkan murni sebagai arsip pribadi tanpa contoh gaya rendering dan tidak menerima pemesanan.
+                    </p>
+                </div>
+                <div class="inline-flex items-center gap-2.5 px-4 py-2.5 bg-charcoalGrunge border border-bloodCrimson/60 clip-cyber-sm font-mono text-xs text-crimsonBright font-bold shrink-0">
+                    <span>[×]</span>
+                    <span>ARSIP PRIBADI — TIDAK UNTUK DIJUAL / BUKAN KOMISI</span>
+                </div>
+            </div>
+
+            <!-- Minimal Archive Spec Cards (Pure Medium Notes Only, No Rendering Samples, No Buy/Order Buttons) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+                <!-- Entry 01 -->
+                <article class="bg-charcoalGrunge/70 border border-dashed border-white/20 p-6 clip-cyber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-chromeSilver/60 pb-3 mb-4 border-b border-white/10">
+                            <span>ARC_01 // INK_STUDY</span>
+                            <span class="text-crimsonBright font-bold">NOT FOR SALE</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Fragmentasi Tinta Hitam</h3>
+                        <p class="font-display text-xs text-chromeSilver/80 leading-relaxed mb-5">
+                            Eksperimen spontan goresan pena tinta pada kertas bertekstur kasar sebagai referensi organik untuk ornamen sigil digital.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 space-y-1.5 text-[11px] text-chromeSilver">
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">MEDIA:</span>
+                            <span class="text-chromeLight">Tinta India &amp; Pena Nibs</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">ALAS:</span>
+                            <span class="text-chromeLight">Kertas Cold-Press 300gsm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">STATUS:</span>
+                            <span class="text-crimsonBright">Arsip Pribadi</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Entry 02 -->
+                <article class="bg-charcoalGrunge/70 border border-dashed border-white/20 p-6 clip-cyber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-chromeSilver/60 pb-3 mb-4 border-b border-white/10">
+                            <span>ARC_02 // GRAPHITE_LOG</span>
+                            <span class="text-crimsonBright font-bold">NOT FOR SALE</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Catatan Grafit &amp; Arang</h3>
+                        <p class="font-display text-xs text-chromeSilver/80 leading-relaxed mb-5">
+                            Kumpulan studi anatomi dan siluet gelap dalam buku sketsa fisik harian. Tidak melalui proses digitalisasi komersial.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 space-y-1.5 text-[11px] text-chromeSilver">
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">MEDIA:</span>
+                            <span class="text-chromeLight">Pensil Grafit 2B–8B &amp; Charcoal</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">ALAS:</span>
+                            <span class="text-chromeLight">Sketchbook A4 160gsm</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">STATUS:</span>
+                            <span class="text-crimsonBright">Arsip Pribadi</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Entry 03 -->
+                <article class="bg-charcoalGrunge/70 border border-dashed border-white/20 p-6 clip-cyber flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[10px] text-chromeSilver/60 pb-3 mb-4 border-b border-white/10">
+                            <span>ARC_03 // MIXED_PAPER</span>
+                            <span class="text-crimsonBright font-bold">NOT FOR SALE</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Kolase Kertas &amp; Tinta</h3>
+                        <p class="font-display text-xs text-chromeSilver/80 leading-relaxed mb-5">
+                            Potongan kertas arsip dengan sapuan tinta tipis untuk mengeksplorasi tekstur grunge fisik secara langsung.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 space-y-1.5 text-[11px] text-chromeSilver">
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">MEDIA:</span>
+                            <span class="text-chromeLight">Tinta Hitam &amp; Spidol Arsip</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">ALAS:</span>
+                            <span class="text-chromeLight">Kertas Katun Bebas Asam</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-chromeSilver/50">STATUS:</span>
+                            <span class="text-crimsonBright">Arsip Pribadi</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DO & DON'TS SECTION -->
+    <section id="do-dont" class="py-24 bg-charcoalGrunge/60 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="font-mono text-xs text-cyberCyan tracking-widest block mb-2">[03 // PROTOCOL_FILTER]</span>
+                <h2 class="font-sigil text-3xl sm:text-4xl font-black text-white">
+                    DO'S <span class="text-chromeSilver">&amp;</span> <span class="text-bloodCrimson">DON'TS</span>
+                </h2>
+                <p class="text-chromeSilver/75 text-sm mt-2">
+                    Pastikan konsep yang Anda ajukan sesuai dengan batasan karya di bawah ini sebelum memesan slot.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- DO'S CARD -->
+                <div class="bg-voidBlack border border-cyberCyan/40 p-7 sm:p-8 clip-cyber relative">
+                    <div class="flex items-center justify-between border-b border-cyberCyan/25 pb-4 mb-6 font-mono">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center bg-cyberCyan/15 border border-cyberCyan text-cyberCyan clip-cyber-sm">
+                                <i data-lucide="check" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">DO'S</h3>
+                                <span class="text-[11px] text-cyberCyan">[ACCEPTABLE // DITERIMA]</span>
+                            </div>
+                        </div>
+                        <span class="text-cyberCyan/60 text-xs font-bold">OK_06</span>
+                    </div>
+
+                    <ul class="space-y-3.5 text-sm text-chromeLight">
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">01</span>
+                            <span>Original Character (OC) &amp; Desain Karakter Custom</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">02</span>
+                            <span>Fanart (Anime, Game, VTuber, Manga, Musik)</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">03</span>
+                            <span>Estetika Dark, Gothic, Grunge &amp; Cybersigilism</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">04</span>
+                            <span>Kemonomimi, Demon, Angel &amp; Elemen Fantasi</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">05</span>
+                            <span>Couple / Pairing (romantis aman &amp; non-eksplisit)</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-cyberCyan">
+                            <span class="text-cyberCyan font-mono font-bold">06</span>
+                            <span>Simple Mecha, Armor, &amp; Senjata Tajam Estetik</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- DON'TS CARD -->
+                <div class="bg-voidBlack border border-bloodCrimson/45 p-7 sm:p-8 clip-cyber relative">
+                    <div class="flex items-center justify-between border-b border-bloodCrimson/30 pb-4 mb-6 font-mono">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 flex items-center justify-center bg-bloodCrimson/15 border border-bloodCrimson text-crimsonBright clip-cyber-sm">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">DON'TS</h3>
+                                <span class="text-[11px] text-crimsonBright">[RESTRICTED // DITOLAK]</span>
+                            </div>
+                        </div>
+                        <span class="text-bloodCrimson/70 text-xs font-bold">ERR_05</span>
+                    </div>
+
+                    <ul class="space-y-3.5 text-sm text-chromeLight">
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×1</span>
+                            <span>Konten eksplisit / NSFW / 18+</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×2</span>
+                            <span>Gore berat atau kekerasan ekstrem yang mengganggu</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×3</span>
+                            <span>Hate speech, SARA, simbol kebencian &amp; diskriminasi</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×4</span>
+                            <span>Meniru 100% style artis lain atau permintaan tracing</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×5</span>
+                            <span>Penggunaan untuk NFT, kripto, atau AI Training tanpa izin</span>
+                        </li>
+                        <li class="flex items-start gap-3 p-2.5 bg-charcoalGrunge/60 border-l-2 border-bloodCrimson">
+                            <span class="text-crimsonBright font-mono font-bold">×6</span>
+                            <span>Pembelian / komisi karya tradisional (seluruh karya tradisional adalah arsip pribadi)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TERMS & CONDITIONS (T&C) ACCORDION -->
+    <section id="tc" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="font-mono text-xs text-crimsonBright tracking-widest block mb-2">[04 // LEGAL_DIRECTIVES]</span>
+                <h2 class="font-sigil text-3xl sm:text-4xl font-black chrome-text">
+                    SYARAT &amp; KETENTUAN (T&amp;C)
+                </h2>
+                <p class="text-chromeSilver/75 text-sm mt-2">
+                    Klik setiap poin di bawah ini untuk membaca aturan lengkap pemesanan komisi.
+                </p>
+            </div>
+
+            <div class="space-y-3.5 font-mono" id="tc-accordion">
+                <!-- Item 1 -->
+                <div class="accordion-item open bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                    <button onclick="toggleAccordion(this)" class="cyber-btn w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-abyssPanel">
+                        <span class="flex items-center gap-3 text-xs sm:text-sm font-bold text-white">
+                            <span class="text-crimsonBright">01.</span>
+                            PEMBAYARAN &amp; KONFIRMASI SLOT
+                        </span>
+                        <span class="accordion-icon text-chromeSilver text-lg transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm font-display text-chromeSilver/85 leading-relaxed border-t border-white/10">
+                            Pembayaran dilakukan dengan sistem <strong>DP 50%</strong> setelah sketsa kasar disetujui untuk mengunci slot. Pelunasan 50% sisanya wajib dilakukan sebelum file akhir beresolusi tinggi (tanpa watermark) dikirimkan. Metode pembayaran tersedia via Transfer Bank (BCA/Mandiri) dan E-Wallet (QRIS/GoPay/OVO/DANA).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="accordion-item bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                    <button onclick="toggleAccordion(this)" class="cyber-btn w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-abyssPanel">
+                        <span class="flex items-center gap-3 text-xs sm:text-sm font-bold text-white">
+                            <span class="text-crimsonBright">02.</span>
+                            KEBIJAKAN REVISI
+                        </span>
+                        <span class="accordion-icon text-chromeSilver text-lg transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm font-display text-chromeSilver/85 leading-relaxed border-t border-white/10">
+                            Anda mendapatkan <strong>gratis 3× revisi minor</strong> selama tahap sketsa (perubahan ekspresi kecil, aksesori, atau penyesuaian pose ringan). Revisi besar setelah memasuki tahap lineart atau pewarnaan akan dikenakan biaya tambahan mulai dari Rp 25.000 tergantung tingkat kesulitan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="accordion-item bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                    <button onclick="toggleAccordion(this)" class="cyber-btn w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-abyssPanel">
+                        <span class="flex items-center gap-3 text-xs sm:text-sm font-bold text-white">
+                            <span class="text-crimsonBright">03.</span>
+                            WAKTU PENGERJAAN
+                        </span>
+                        <span class="accordion-icon text-chromeSilver text-lg transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm font-display text-chromeSilver/85 leading-relaxed border-t border-white/10">
+                            Estimasi pengerjaan adalah <strong>3–14 hari kerja</strong> tergantung urutan antrean dan tingkat kompleksitas karakter/background. Jika Anda membutuhkan pengerjaan kilat (rush order di bawah 3 hari), akan dikenakan biaya prioritas +50% dari total harga.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="accordion-item bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                    <button onclick="toggleAccordion(this)" class="cyber-btn w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-abyssPanel">
+                        <span class="flex items-center gap-3 text-xs sm:text-sm font-bold text-white">
+                            <span class="text-crimsonBright">04.</span>
+                            HAK CIPTA &amp; PENGGUNAAN
+                        </span>
+                        <span class="accordion-icon text-chromeSilver text-lg transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm font-display text-chromeSilver/85 leading-relaxed border-t border-white/10">
+                            Seluruh harga dasar berlaku untuk <strong>penggunaan personal</strong> (foto profil, wallpaper, cetak pribadi). Wajib mencantumkan kredit (<code>@alyanirmala.studio</code>) saat memposting karya. Dilarang keras menggunakan karya untuk <strong>AI training atau NFT</strong>. Untuk kebutuhan monetisasi/merchandise, wajib memilih opsi <strong>Commercial Use (2× harga)</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="accordion-item bg-charcoalGrunge border border-white/20 clip-cyber-sm">
+                    <button onclick="toggleAccordion(this)" class="cyber-btn w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-abyssPanel">
+                        <span class="flex items-center gap-3 text-xs sm:text-sm font-bold text-white">
+                            <span class="text-crimsonBright">05.</span>
+                            REFUND &amp; PEMBATALAN
+                        </span>
+                        <span class="accordion-icon text-chromeSilver text-lg transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-5 pt-1 text-xs sm:text-sm font-display text-chromeSilver/85 leading-relaxed border-t border-white/10">
+                            Pembatalan dengan <strong>refund 100%</strong> hanya dapat dilakukan apabila proses sketsa belum dimulai. Setelah sketsa dikirim dan disetujui (DP sudah dibayarkan), <strong>pembayaran tidak dapat dikembalikan</strong>. Apabila saya berhalangan karena keadaan darurat, dana akan dikembalikan secara penuh.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE COMMISSION ESTIMATOR & ORDER FORM -->
+    <section id="order" class="py-24 bg-charcoalGrunge/75 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="font-mono text-xs text-cyberCyan tracking-widest block mb-2">[05 // ORDER_TERMINAL]</span>
+                <h2 class="font-sigil text-3xl sm:text-4xl lg:text-5xl font-black chrome-text">
+                    KALKULATOR &amp; FORM ORDER
+                </h2>
+                <p class="text-chromeSilver/75 text-sm mt-2">
+                    Atur spesifikasi pesananmu untuk melihat total biaya otomatis, lalu buat tiket order instan untuk dikirim ke kontak seniman.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Live Price Estimator Panel -->
+                    <!-- Medium Locked to Digital Only -->
+                    <div>
+                        <label class="block text-[11px] text-chromeSilver mb-1.5">02. MEDIUM (TERKUNCI)</label>
+                        <div class="w-full px-3.5 py-3 bg-charcoalGrunge border border-cyberCyan/40 text-xs text-cyberCyan font-bold flex items-center justify-between">
+                            <span>Digital Artwork (PNG 300 DPI)</span>
+                            <span class="text-[10px] text-chromeSilver">LOCKED</span>
+                        </div>
+                    </div>
+
+                    <!-- Tier Select -->
+                    <div>
+                        <label for="order-tier" class="block text-[11px] text-chromeSilver mb-1.5">01. TIER KOMISI</label>
+                        <select id="order-tier" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
+                            <option value="chibi">CHIBI — Rp 75.000 (Base)</option>
+                            <option value="bust">BUST UP — Rp 120.000 (Base)</option>
+                            <option value="half" selected>HALF BODY — Rp 180.000 (Base)</option>
+                            <option value="full">FULL BODY — Rp 250.000 (Base)</option>
+                        </select>
+                    </div>
+
+                    <!-- Medium Select -->
+                    <div>
+                        <label for="order-medium" class="block text-[11px] text-chromeSilver mb-1.5">02. MEDIUM</label>
+                        <select id="order-medium" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
+                            <option value="digital">Digital Artwork (PNG 300 DPI)</option>
+                            <option value="tradisional">Tradisional (+Rp 40.000 / Cat Air &amp; Tinta)</option>
+                        </select>
+                    </div>
+
+                    <!-- Style Select -->
+                    <div>
+                        <label for="order-style" class="block text-[11px] text-chromeSilver mb-1.5">03. GAYA RENDERING</label>
+                        <select id="order-style" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
+                            <option value="full">Full Render (100% — Detail Penuh)</option>
+                            <option value="flat">Flat Color (75% — Warna Solid)</option>
+                            <option value="sketch">Sketch / Lineart (50% — Sketsa Bersih)</option>
+                        </select>
+                    </div>
+
+                    <!-- Toggles / Add-ons -->
+                    <div class="space-y-2.5 pt-1">
+                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-cyberCyan cursor-pointer text-xs">
+                            <span class="flex items-center gap-2.5">
+                                <input type="checkbox" id="addon-char" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
+                                <span>+ Karakter Tambahan</span>
+                            </span>
+                            <span class="text-crimsonBright font-bold">+80%</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-cyberCyan cursor-pointer text-xs">
+                            <span class="flex items-center gap-2.5">
+                                <input type="checkbox" id="addon-bg" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
+                                <span>+ Background Kompleks</span>
+                            </span>
+                            <span class="text-cyberCyan font-bold">+Rp 100.000</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-bloodCrimson cursor-pointer text-xs">
+                            <span class="flex items-center gap-2.5">
+                                <input type="checkbox" id="addon-comm" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
+                                <span>+ Commercial Use</span>
+                            </span>
+                            <span class="text-crimsonBright font-bold">×2 Total</span>
+                        </label>
+                    </div>
+
+                    <!-- Total Readout Box -->
+                    <div class="bg-charcoalGrunge border-2 border-bloodCrimson p-4 clip-cyber-sm text-center mt-2">
+                        <span class="text-[10px] text-chromeSilver block tracking-widest">ESTIMASI TOTAL BIAYA</span>
+                        <span id="total-price-display" class="text-3xl font-bold text-crimsonBright block mt-1">Rp 180.000</span>
+                        <span id="dp-display" class="text-[10px] text-cyberCyan block mt-1">DP 50% (Setelah Sketsa): Rp 90.000</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Form -->
+                <div class="lg:col-span-7">
+                    <form id="commission-order-form" class="bg-voidBlack border border-white/20 p-6 sm:p-8 clip-cyber space-y-5 font-mono">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
+                            <span class="text-white font-bold">TRANSMISSION_BRIEF.FORM</span>
+                            <span class="text-chromeSilver/60">* WAJIB DIISI</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-[11px] text-chromeSilver mb-1.5">NAMA / USERNAME *</label>
+                                <input type="text" id="client-name" required placeholder="Contoh: Kuro / @username" class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label for="client-contact" class="block text-[11px] text-chromeSilver mb-1.5">KONTAK (EMAIL / DISCORD / IG) *</label>
+                                <input type="text" id="client-contact" required placeholder="Discord: kuro#1234 / email" class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="client-ref" class="block text-[11px] text-chromeSilver mb-1.5">DESKRIPSI &amp; LINK REFERENSI KARYA *</label>
+                            <textarea id="client-ref" rows="5" required placeholder="Jelaskan karakter, ekspresi, pose, palet warna, ornamen sigil, serta cantumkan link referensi (Imgur / Drive / Pinterest)..." class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors"></textarea>
+                        </div>
+
+                        <!-- T&C Checkbox -->
+                        <label class="flex items-start gap-3 p-3.5 bg-charcoalGrunge/70 border border-white/15 text-xs cursor-pointer hover:border-bloodCrimson/60 transition-colors">
+                            <input type="checkbox" id="agree-tc" required class="mt-0.5 accent-bloodCrimson w-4 h-4 shrink-0">
+                            <span class="text-chromeSilver/90 font-display text-xs leading-relaxed">
+                                Saya telah membaca dan menyetujui <a href="#tc" class="text-cyberCyan underline hover:text-white">Terms &amp; Conditions (T&amp;C)</a> serta batasan <a href="#do-dont" class="text-cyberCyan underline hover:text-white">Do &amp; Don'ts</a> yang berlaku.
+                            </span>
+                        </label>
+
+                        <button type="submit" data-scramble="BUAT TIKET ORDER" class="cyber-btn magnetic-btn clip-cyber w-full py-4 bg-bloodCrimson hover:bg-crimsonBright text-white font-bold text-xs sm:text-sm tracking-widest flex items-center justify-center gap-3 cursor-pointer shadow-[0_0_25px_rgba(220,38,38,0.4)]">
+                            <span>†</span>
+                            <span class="btn-text">BUAT TIKET ORDER</span>
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="py-10 bg-voidBlack border-t border-white/10 font-mono text-xs text-chromeSilver/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-white font-bold tracking-widest">† ALYA NIRMALA STUDIO †</p>
+                <p class="mt-1 text-[11px]">&copy; 2026 All Rights Reserved. Cybersigilism × Dark Grunge Edition.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-crimsonBright transition-colors">INSTAGRAM</a>
+                <span>//</span>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyberCyan transition-colors">X / TWITTER</a>
+                <span>//</span>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">DISCORD</a>
+            </div>
+
+            <!-- Back to Top Sigil Button -->
+            <a href="#top" data-scramble="TOP ↑" class="cyber-btn magnetic-btn clip-cyber-sm px-4 py-2 bg-charcoalGrunge border border-white/25 hover:border-bloodCrimson text-chromeLight hover:text-white flex items-center gap-2">
+                <span class="btn-text">TOP ↑</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ORDER CONFIRMATION TICKET MODAL -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/90 backdrop-blur-md opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+        <div id="order-modal-panel" class="bg-charcoalGrunge border-2 border-bloodCrimson max-w-lg w-full clip-cyber shadow-2xl transform scale-95 transition-transform duration-300 font-mono">
+            <!-- Modal Header -->
+            <div class="bg-voidBlack px-5 py-3.5 border-b border-bloodCrimson/40 flex items-center justify-between text-xs">
+                <span class="text-crimsonBright font-bold flex items-center gap-2">
+                    <span class="w-2 h-2 bg-crimsonBright animate-ping"></span>
+                    ORDER_TICKET_GENERATED
+                </span>
+                <button onclick="closeOrderModal()" class="cyber-btn px-2.5 py-1 bg-abyssPanel hover:bg-bloodCrimson text-chromeLight hover:text-white border border-white/20 cursor-pointer">
+                    [✕]
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-4">
+                <div class="text-center pb-3 border-b border-dashed border-white/15">
+                    <span class="text-[10px] text-chromeSilver block">KODE TIKET PEMESANAN</span>
+                    <h3 id="ticket-id" class="text-xl sm:text-2xl font-bold text-cyberCyan tracking-wider mt-1">#SIGIL-ORDER-0000</h3>
+                </div>
+
+                <pre id="ticket-summary-text" class="bg-voidBlack border border-white/15 p-4 text-[11px] sm:text-xs text-chromeLight whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto"></pre>
+
+                <p class="text-[11px] text-chromeSilver/80 font-display text-center">
+                    Salin ringkasan tiket di atas, lalu kirimkan ke <strong>Instagram / Discord / Email</strong> Alya Nirmala untuk konfirmasi antrean slot.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button id="copy-ticket-btn" onclick="copyTicketText()" data-scramble="SALIN TIKET ORDER" class="cyber-btn magnetic-btn clip-cyber-sm flex-1 py-3 bg-cyberCyan hover:bg-cyberCyanLight text-voidBlack font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span class="btn-text">SALIN TIKET ORDER</span>
+                    </button>
+                    <button onclick="closeOrderModal()" class="cyber-btn clip-cyber-sm px-5 py-3 bg-abyssPanel hover:bg-white/10 text-chromeLight border border-white/20 text-xs cursor-pointer">
+                        TUTUP
+                    </button>
+                </div>
+                <p id="copy-feedback" class="hidden text-center text-[11px] text-cyberCyan font-bold">✓ Berhasil disalin ke clipboard!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: AUDIO API, MAGNETIC PULL, SCRAMBLE, PRICELIST & ORDER ENGINE -->
+    <script>
+        // ==========================================
+        // 1. WEB AUDIO API MECHANICAL SFX
+        // ==========================================
+        let soundEnabled = false;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSoundFX() {
+            soundEnabled = !soundEnabled;
+            const led = document.getElementById('audio-led');
+            const label = document.getElementById('audio-label');
+            if (soundEnabled) {
+                initAudio();
+                led.classList.remove('bg-chromeSilver/40');
+                led.classList.add('bg-cyberCyan', 'shadow-[0_0_8px_#06b6d4]');
+                label.textContent = 'SFX: ON';
+                playCyberClick(680, 0.08);
+            } else {
+                led.classList.add('bg-chromeSilver/40');
+                led.classList.remove('bg-cyberCyan', 'shadow-[0_0_8px_#06b6d4]');
+                label.textContent = 'SFX: OFF';
+            }
+        }
+
+        function playCyberHover() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(940, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(420, audioCtx.currentTime + 0.045);
+                gain.gain.setValueAtTime(0.032, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        function playCyberClick(freq = 320, duration = 0.09) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 2. MAGNETIC PULL, SCRAMBLE & RIPPLE
+        // ==========================================
+        const sigilGlyphs = '†‡§∆⌖//01';
+
+        function scrambleElementText(btn) {
+            const targetEl = btn.querySelector('.btn-text') || btn;
+            const originalText = btn.dataset.scramble || targetEl.textContent.trim();
+            if (!btn.dataset.scramble) btn.dataset.scramble = originalText;
+
+            let iteration = 0;
+            clearInterval(btn._scrambleInterval);
+
+            btn._scrambleInterval = setInterval(() => {
+                targetEl.textContent = originalText
+                    .split('')
+                    .map((char, idx) => {
+                        if (char === ' ') return ' ';
+                        if (idx < iteration) return originalText[idx];
+                        return sigilGlyphs[Math.floor(Math.random() * sigilGlyphs.length)];
+                    })
+                    .join('');
+
+                if (iteration >= originalText.length) {
+                    clearInterval(btn._scrambleInterval);
+                    targetEl.textContent = originalText;
+                }
+                iteration += 0.65;
+            }, 24);
+        }
+
+        function createRipple(e, btn) {
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const diameter = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = `${diameter}px`;
+            ripple.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+            ripple.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+            ripple.classList.add('btn-ripple');
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        function bindInteractiveButtons() {
+            document.querySelectorAll('.cyber-btn').forEach(btn => {
+                if (btn.dataset.bound === 'true') return;
+                btn.dataset.bound = 'true';
+
+                btn.addEventListener('mouseenter', () => {
+                    playCyberHover();
+                    if (btn.dataset.scramble) scrambleElementText(btn);
+                });
+
+                btn.addEventListener('click', (e) => {
+                    playCyberClick(360, 0.085);
+                    createRipple(e, btn);
+                });
+
+                if (btn.classList.contains('magnetic-btn')) {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.26;
+                        btn.style.transform = `translate(${x}px, ${y}px)`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = 'translate(0px, 0px)';
+                    });
+                }
+            });
+        }
+
+        // Cursor Telemetry
+        document.addEventListener('mousemove', (e) => {
+            const el = document.getElementById('cursor-telemetry');
+            if (el) {
+                el.textContent = `POS: [${String(e.clientX).padStart(4, '0')}, ${String(e.clientY).padStart(4, '0')}]`;
+            }
+        });
+
+        // ==========================================
+        // 3. PRICELIST SWITCHERS & REAL-TIME CALC
+        // ==========================================
+        const basePrices = {
+            chibi: 75000,
+            bust: 120000,
+            half: 180000,
+            full: 250000
+        };
+        const styleMultipliers = {
+            full: 1,
+            flat: 0.75,
+            sketch: 0.5
+        };
+
+        let activePricelistStyle = 'full';
+
+        function formatIDR(num) {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        function updatePricelistCards() {
+            const mult = styleMultipliers[activePricelistStyle];
+
+            document.getElementById('price-chibi').textContent = formatIDR(basePrices.chibi * mult);
+            document.getElementById('price-bust').textContent = formatIDR(basePrices.bust * mult);
+            document.getElementById('price-half').textContent = formatIDR(basePrices.half * mult);
+            document.getElementById('price-full').textContent = formatIDR(basePrices.full * mult);
+        }
+
+        function setPricelistStyle(style) {
+            activePricelistStyle = style;
+            document.querySelectorAll('.pstyle-btn').forEach(btn => {
+                if (btn.dataset.pstyle === style) {
+                    btn.classList.add('bg-bloodCrimson', 'text-white');
+                    btn.classList.remove('text-chromeSilver');
+                } else {
+                    btn.classList.remove('bg-bloodCrimson', 'text-white');
+                    btn.classList.add('text-chromeSilver');
+                }
+            });
+            updatePricelistCards();
+            document.getElementById('order-style').value = style;
+            calculateTotal();
+        }
+
+        function selectTierAndOrder(tier) {
+            document.getElementById('order-tier').value = tier;
+            calculateTotal();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculateTotal() {
+            const tier = document.getElementById('order-tier').value;
+            const style = document.getElementById('order-style').value;
+            const addChar = document.getElementById('addon-char').checked;
+            const addBg = document.getElementById('addon-bg').checked;
+            const addComm = document.getElementById('addon-comm').checked;
+
+            let subtotal = basePrices[tier] * styleMultipliers[style];
+            if (addChar) subtotal += (basePrices[tier] * styleMultipliers[style]) * 0.8;
+            if (addBg) subtotal += 100000;
+            if (addComm) subtotal *= 2;
+
+            document.getElementById('total-price-display').textContent = formatIDR(subtotal);
+            document.getElementById('dp-display').textContent = `DP 50% (Setelah Sketsa): ${formatIDR(subtotal * 0.5)}`;
+            return subtotal;
+        }
+
+        // ==========================================
+        // 4. T&C ACCORDION
+        // ==========================================
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        // ==========================================
+        // 5. ORDER TICKET MODAL & COPY
+        // ==========================================
+        document.getElementById('commission-order-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            playCyberClick(640, 0.14);
+
+            const ticketCode = '#SIGIL-ORDER-' + Math.floor(1000 + Math.random() * 9000);
+            const name = document.getElementById('client-name').value.trim();
+            const contact = document.getElementById('client-contact').value.trim();
+            const ref = document.getElementById('client-ref').value.trim();
+            const tierLabel = document.getElementById('order-tier').options[document.getElementById('order-tier').selectedIndex].text;
+            const mediumLabel = 'Digital Artwork (PNG 300 DPI)';
+            const styleLabel = document.getElementById('order-style').options[document.getElementById('order-style').selectedIndex].text;
+
+            const addons = [];
+            if (document.getElementById('addon-char').checked) addons.push('Karakter Tambahan (+80%)');
+            if (document.getElementById('addon-bg').checked) addons.push('Background Kompleks (+Rp 100.000)');
+            if (document.getElementById('addon-comm').checked) addons.push('Commercial Use (2x Harga)');
+
+            const total = document.getElementById('total-price-display').textContent;
+
+            const summary = `† ALYA NIRMALA // COMMISSION ORDER †
+ID Tiket   : ${ticketCode}
+Pemesan    : ${name}
+Kontak     : ${contact}
+-----------------------------------
+Tier       : ${tierLabel}
+Medium     : ${mediumLabel}
+Rendering  : ${styleLabel}
+Add-ons    : ${addons.length ? addons.join(', ') : 'Tidak ada'}
+Est. Total : ${total}
+-----------------------------------
+Deskripsi & Referensi:
+${ref}
+
+[✓] Telah menyetujui Do/Don'ts & T&C.`;
+
+            document.getElementById('ticket-id').textContent = ticketCode;
+            document.getElementById('ticket-summary-text').textContent = summary;
+            document.getElementById('copy-feedback').classList.add('hidden');
+
+            const modal = document.getElementById('order-modal');
+            const panel = document.getElementById('order-modal-panel');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('scale-95');
+                panel.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            const panel = document.getElementById('order-modal-panel');
+            modal.classList.add('opacity-0');
+            panel.classList.remove('scale-100');
+            panel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 260);
+        }
+
+        function copyTicketText() {
+            const text = document.getElementById('ticket-summary-text').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-feedback').classList.remove('hidden');
+                playCyberClick(780, 0.08);
+            } catch (err) {}
+            document.body.removeChild(textarea);
+        }
+
+        // Modal close listeners
+        document.getElementById('order-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'order-modal') closeOrderModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('order-modal').classList.contains('hidden')) {
+                closeOrderModal();
+            }
+        });
+
+        // Mobile Drawer
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePricelistCards();
+            calculateTotal();
+            bindInteractiveButtons();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

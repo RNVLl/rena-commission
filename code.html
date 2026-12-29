@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ALYA NIRMALA // Digital Art Commission (Cybersigilism × Dark Grunge)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070709;
+      --bg-panel: #101015;
+      --border-grunge: #27272f;
+      --accent-cyan: #22d3ee;
+      --accent-crimson: #ef4444;
+      --chrome: #e4e4e7;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg-void);
+      color: #e4e4e7;
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    .font-sigil { font-family: 'Cinzel Decorative', serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+
+    /* Grunge Noise Texture */
+    .bg-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Scanlines */
+    .scanlines {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-crimson); }
+
+    /* Chamfered Sigil Card */
+    .sigil-card {
+      background: linear-gradient(145deg, rgba(18, 18, 24, 0.92), rgba(9, 9, 13, 0.96));
+      border: 1px solid var(--border-grunge);
+      clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .sigil-card:hover {
+      border-color: rgba(228, 228, 231, 0.45);
+    }
+
+    /* Interactive Chrome Button */
+    .btn-sigil {
+      position: relative;
+      overflow: hidden;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+      transition: transform 0.15s ease-out, border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-sigil::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-sigil:hover::before,
+    .btn-sigil:active::before {
+      transform: translateX(120%);
+    }
+    .btn-sigil:active {
+      transform: scale(0.97);
+    }
+
+    /* Ripple Shockwave */
+    .ripple-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(34, 211, 238, 0.85);
+      transform: translate(-50%, -50%) scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to {
+        transform: translate(-50%, -50%) scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    /* Accordion Transition */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 300px;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+      color: var(--accent-cyan);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen bg-noise">
+  <div class="pointer-events-none fixed inset-0 scanlines z-10 opacity-60"></div>
+
+  <!-- Top Telemetry Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/90 bg-[#070709]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2 font-mono-tech text-xs sm:text-sm tracking-widest uppercase">
+        <span class="text-cyan-400">†</span>
+        <span class="font-bold text-zinc-100">ALYA_NIRMALA</span>
+        <span class="hidden sm:inline text-zinc-500">// COMM_HUB</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 font-mono-tech text-xs uppercase tracking-wider text-zinc-400">
+        <a href="#pricelist" class="hover:text-cyan-400 transition">Harga</a>
+        <a href="#do-dont" class="hover:text-cyan-400 transition">Do &amp; Don'ts</a>
+        <a href="#tc" class="hover:text-cyan-400 transition">T&amp;C</a>
+        <a href="#traditional-archive" class="hover:text-cyan-400 transition">Arsip</a>
+        <a href="#payment" class="hover:text-cyan-400 transition">Payment</a>
+        <a href="#order" class="hover:text-red-400 transition">Order</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="sfxToggle" class="btn-sigil border border-zinc-700 bg-zinc-900/90 px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-zinc-300 hover:border-cyan-400">
+          <span id="sfxDot" class="h-2 w-2 rounded-full bg-zinc-600"></span>
+          <span id="sfxLabel">SFX: OFF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6">
+
+    <!-- HERO SECTION -->
+    <section class="py-12 sm:py-20">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 border border-red-500/40 bg-red-950/30 px-3 py-1 font-mono-tech text-[11px] uppercase tracking-widest text-red-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-red-500"></span>
+            OPEN COMMISSION // DIGITAL ONLY
+          </div>
+
+          <h1 class="font-sigil text-4xl font-black leading-tight tracking-wide text-zinc-100 sm:text-5xl lg:text-6xl">
+            DARK <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-200 via-cyan-300 to-zinc-400">CYBERSIGIL</span><br />
+            ART COMMISSION
+          </h1>
+
+          <p class="max-w-xl text-sm sm:text-base leading-relaxed text-zinc-400">
+            Ilustrasi karakter digital bergaya <span class="text-zinc-200">cybersigilism, gothic, dan dark grunge</span>. Khusus pemesanan karya digital—karya tradisional hanya disimpan sebagai arsip pribadi dan tidak diperjualbelikan.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#order" data-scramble="BUAT ORDER SEKARANG" class="btn-sigil magnetic border border-cyan-400/70 bg-cyan-500/15 px-6 py-3 font-mono-tech text-xs font-bold uppercase tracking-widest text-cyan-200 hover:bg-cyan-500/25">
+              BUAT ORDER SEKARANG
+            </a>
+            <a href="#pricelist" data-scramble="LIHAT PRICELIST" class="btn-sigil magnetic border border-zinc-700 bg-zinc-900/90 px-6 py-3 font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-200 hover:border-zinc-400">
+              LIHAT PRICELIST
+            </a>
+          </div>
+        </div>
+
+        <!-- SOCIAL & SAMPLE CARDS (INSTAGRAM + DISCORD) -->
+        <div class="lg:col-span-5 grid gap-4">
+          <!-- Instagram Card -->
+          <div class="sigil-card p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-pink-400">
+                <!-- Instagram SVG Logo -->
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div>
+                <p class="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-400">Lihat Sample Karya</p>
+                <p class="font-bold text-zinc-100 text-sm sm:text-base">@alyanirmala.art</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="copyText('@alyanirmala.art', 'Username Instagram')" class="btn-sigil border border-zinc-700 bg-zinc-900 px-3 py-2 font-mono-tech text-[10px] uppercase text-zinc-300 hover:border-cyan-400">
+                Salin
+              </button>
+              <a href="https://instagram.com/alyanirmala.art" target="_blank" rel="noopener" class="btn-sigil border border-pink-500/50 bg-pink-500/10 px-3 py-2 font-mono-tech text-[10px] uppercase text-pink-300 hover:bg-pink-500/20">
+                Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- Discord Card -->
+          <div class="sigil-card p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-900 text-indigo-400">
+                <!-- Discord SVG Logo -->
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-400">Kontak Lebih Lanjut</p>
+                <p class="font-bold text-zinc-100 text-sm sm:text-base">alyanirmala#0001</p>
+              </div>
+            </div>
+            <button type="button" onclick="copyText('alyanirmala#0001', 'Discord ID')" class="btn-sigil border border-indigo-500/50 bg-indigo-500/10 px-4 py-2 font-mono-tech text-[10px] uppercase text-indigo-300 hover:bg-indigo-500/20">
+              Salin ID
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICELIST (DIGITAL ONLY) -->
+    <section id="pricelist" class="py-12 border-t border-zinc-800/80">
+      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-400">† 01 // PRICELIST</p>
+          <h2 class="font-sigil text-2xl sm:text-3xl font-bold text-zinc-100">Daftar Harga Digital Art</h2>
+        </div>
+
+        <!-- Style Switcher -->
+        <div class="grid grid-cols-3 gap-1.5 border border-zinc-800 bg-zinc-950 p-1 rounded">
+          <button type="button" data-style="full" class="style-btn btn-sigil min-h-[38px] bg-cyan-500/20 border border-cyan-400/60 px-3 font-mono-tech text-[11px] uppercase text-cyan-200">
+            Full Render
+          </button>
+          <button type="button" data-style="flat" class="style-btn btn-sigil min-h-[38px] border border-transparent px-3 font-mono-tech text-[11px] uppercase text-zinc-400 hover:text-zinc-200">
+            Flat Color
+          </button>
+          <button type="button" data-style="sketch" class="style-btn btn-sigil min-h-[38px] border border-transparent px-3 font-mono-tech text-[11px] uppercase text-zinc-400 hover:text-zinc-200">
+            Sketch
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Chibi -->
+        <div class="sigil-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-zinc-500 uppercase">
+              <span>TIER_01</span>
+              <span class="text-cyan-400">DIGITAL</span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-zinc-100">Chibi</h3>
+            <p class="mt-1 text-xs text-zinc-400">Proporsi mini 2-3 kepala, cocok untuk stiker, emote, atau ikon profil.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800">
+            <p class="font-mono-tech text-2xl font-bold text-zinc-100 price-val" data-full="Rp 75.000" data-flat="Rp 50.000" data-sketch="Rp 30.000">Rp 75.000</p>
+            <button type="button" onclick="selectTier('Chibi')" class="btn-sigil mt-3 w-full border border-zinc-700 bg-zinc-900 font-mono-tech text-[11px] uppercase text-zinc-200 hover:border-cyan-400">
+              Pilih Chibi
+            </button>
+          </div>
+        </div>
+
+        <!-- Bust Up -->
+        <div class="sigil-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-zinc-500 uppercase">
+              <span>TIER_02</span>
+              <span class="text-cyan-400">DIGITAL</span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-zinc-100">Bust Up</h3>
+            <p class="mt-1 text-xs text-zinc-400">Kepala hingga dada/bahu. Fokus pada ekspresi dan detail aksesori wajah.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800">
+            <p class="font-mono-tech text-2xl font-bold text-zinc-100 price-val" data-full="Rp 120.000" data-flat="Rp 85.000" data-sketch="Rp 50.000">Rp 120.000</p>
+            <button type="button" onclick="selectTier('Bust Up')" class="btn-sigil mt-3 w-full border border-zinc-700 bg-zinc-900 font-mono-tech text-[11px] uppercase text-zinc-200 hover:border-cyan-400">
+              Pilih Bust Up
+            </button>
+          </div>
+        </div>
+
+        <!-- Half Body -->
+        <div class="sigil-card p-5 flex flex-col justify-between border-cyan-500/40">
+          <div>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-zinc-500 uppercase">
+              <span>TIER_03</span>
+              <span class="text-red-400">POPULAR</span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-zinc-100">Half Body</h3>
+            <p class="mt-1 text-xs text-zinc-400">Kepala hingga pinggang/paha. Ideal untuk pose tangan dan outfit utama.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800">
+            <p class="font-mono-tech text-2xl font-bold text-cyan-300 price-val" data-full="Rp 180.000" data-flat="Rp 130.000" data-sketch="Rp 75.000">Rp 180.000</p>
+            <button type="button" onclick="selectTier('Half Body')" class="btn-sigil mt-3 w-full border border-cyan-500/60 bg-cyan-500/15 font-mono-tech text-[11px] uppercase text-cyan-200 hover:bg-cyan-500/25">
+              Pilih Half Body
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Body -->
+        <div class="sigil-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-zinc-500 uppercase">
+              <span>TIER_04</span>
+              <span class="text-cyan-400">DIGITAL</span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-zinc-100">Full Body</h3>
+            <p class="mt-1 text-xs text-zinc-400">Seluruh tubuh dari kepala hingga kaki dengan detail outfit lengkap.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-800">
+            <p class="font-mono-tech text-2xl font-bold text-zinc-100 price-val" data-full="Rp 250.000" data-flat="Rp 185.000" data-sketch="Rp 110.000">Rp 250.000</p>
+            <button type="button" onclick="selectTier('Full Body')" class="btn-sigil mt-3 w-full border border-zinc-700 bg-zinc-900 font-mono-tech text-[11px] uppercase text-zinc-200 hover:border-cyan-400">
+              Pilih Full Body
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DO & DON'TS -->
+    <section id="do-dont" class="py-12 border-t border-zinc-800/80">
+      <div class="mb-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-400">† 02 // PROTOCOL</p>
+        <h2 class="font-sigil text-2xl sm:text-3xl font-bold text-zinc-100">Do &amp; Don'ts</h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="sigil-card p-6 border-cyan-500/30">
+          <h3 class="font-mono-tech text-sm font-bold uppercase tracking-widest text-cyan-400 mb-4 flex items-center gap-2">
+            <span>[✓]</span> DITERIMA (DO)
+          </h3>
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex gap-2.5"><span class="text-cyan-400">†</span><span>Original Character (OC) &amp; Fanart (Anime, Game, VTuber)</span></li>
+            <li class="flex gap-2.5"><span class="text-cyan-400">†</span><span>Tema Cybersigilism, Gothic, Dark Grunge, Streetwear, Y2K</span></li>
+            <li class="flex gap-2.5"><span class="text-cyan-400">†</span><span>Aksesori tajam, rantai, sayap, ornamen logam cair</span></li>
+            <li class="flex gap-2.5"><span class="text-cyan-400">†</span><span>Pose dinamis atau potret close-up bernuansa gelap</span></li>
+          </ul>
+        </div>
+
+        <div class="sigil-card p-6 border-red-500/30">
+          <h3 class="font-mono-tech text-sm font-bold uppercase tracking-widest text-red-400 mb-4 flex items-center gap-2">
+            <span>[×]</span> DITOLAK (DON'T)
+          </h3>
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex gap-2.5"><span class="text-red-400">×</span><span><strong>Karya Tradisional</strong> (arsip pribadi, tidak dijual / bukan komisi)</span></li>
+            <li class="flex gap-2.5"><span class="text-red-400">×</span><span>Mecha berat / armor sangat kompleks</span></li>
+            <li class="flex gap-2.5"><span class="text-red-400">×</span><span>Realisme penuh &amp; tiruan gaya artis lain secara persis</span></li>
+            <li class="flex gap-2.5"><span class="text-red-400">×</span><span>Konten NSFW eksplisit, ujaran kebencian, atau sara</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section id="tc" class="py-12 border-t border-zinc-800/80">
+      <div class="mb-8">
+        <p class="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-400">† 03 // TERMS &amp; CONDITIONS</p>
+        <h2 class="font-sigil text-2xl sm:text-3xl font-bold text-zinc-100">Syarat &amp; Ketentuan</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="accordion-item sigil-card open">
+          <button type="button" class="accordion-btn w-full min-h-[52px] flex items-center justify-between px-5 py-3 text-left font-mono-tech text-xs sm:text-sm font-bold text-zinc-100">
+            <span>01. Pembayaran &amp; Sistem DP</span>
+            <span class="accordion-icon text-lg transition-transform">+</span>
+          </button>
+          <div class="accordion-content px-5">
+            <p class="pb-4 text-sm text-zinc-400">Pembayaran awal DP 50% wajib setelah slot dikonfirmasi. Pelunasan 50% dilakukan setelah sketsa disetujui sebelum masuk tahap pewarnaan akhir.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item sigil-card">
+          <button type="button" class="accordion-btn w-full min-h-[52px] flex items-center justify-between px-5 py-3 text-left font-mono-tech text-xs sm:text-sm font-bold text-zinc-100">
+            <span>02. Revisi &amp; Waktu Pengerjaan</span>
+            <span class="accordion-icon text-lg transition-transform">+</span>
+          </button>
+          <div class="accordion-content px-5">
+            <p class="pb-4 text-sm text-zinc-400">Gratis maksimal 3x revisi minor pada tahap sketsa. Estimasi pengerjaan 5–14 hari kerja tergantung antrean dan tingkat detail karakter.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item sigil-card">
+          <button type="button" class="accordion-btn w-full min-h-[52px] flex items-center justify-between px-5 py-3 text-left font-mono-tech text-xs sm:text-sm font-bold text-zinc-100">
+            <span>03. Hak Cipta &amp; Penggunaan</span>
+            <span class="accordion-icon text-lg transition-transform">+</span>
+          </button>
+          <div class="accordion-content px-5">
+            <p class="pb-4 text-sm text-zinc-400">Harga tertera adalah untuk penggunaan personal (non-komersial). Penggunaan komersial dikenakan biaya tambahan 2× harga dasar. Saya berhak memposting hasil akhir dengan watermark sebagai portofolio.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item sigil-card">
+          <button type="button" class="accordion-btn w-full min-h-[52px] flex items-center justify-between px-5 py-3 text-left font-mono-tech text-xs sm:text-sm font-bold text-zinc-100">
+            <span>04. Pengiriman File</span>
+            <span class="accordion-icon text-lg transition-transform">+</span>
+          </button>
+          <div class="accordion-content px-5">
+            <p class="pb-4 text-sm text-zinc-400">File akhir dikirim dalam format PNG resolusi tinggi (tanpa watermark besar) melalui email atau Google Drive setelah pelunasan dikonfirmasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADITIONAL ARCHIVE (NOT FOR SALE, NO RENDERING STYLE SAMPLES) -->
+    <section id="traditional-archive" class="py-12 border-t border-zinc-800/80">
+      <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-mono-tech text-[11px] uppercase tracking-widest text-red-400">† 04 // PERSONAL ARCHIVE</p>
+          <h2 class="font-sigil text-2xl sm:text-3xl font-bold text-zinc-100">Arsip Karya Tradisional</h2>
+        </div>
+        <span class="inline-flex w-fit items-center border border-red-500/50 bg-red-950/40 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-red-300">
+          TIDAK UNTUK DIJUAL / BUKAN KOMISI
+        </span>
+      </div>
+
+      <p class="mb-6 max-w-2xl text-sm text-zinc-400">
+        Bagian ini hanya berisi dokumentasi media fisik pribadi (tinta, pensil, dan kertas). Tidak tersedia layanan pembelian, pengiriman fisik, maupun contoh gaya rendering.
+      </p>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="sigil-card p-5">
+          <p class="font-mono-tech text-[10px] text-zinc-500 uppercase">RELIC_01 // FISIK</p>
+          <h3 class="mt-2 font-bold text-zinc-100">Ink Study on Paper</h3>
+          <p class="mt-2 text-xs text-zinc-400">Media: Drawing pen hitam 0.1–0.5mm di atas kertas bertekstur A5.</p>
+        </div>
+        <div class="sigil-card p-5">
+          <p class="font-mono-tech text-[10px] text-zinc-500 uppercase">RELIC_02 // FISIK</p>
+          <h3 class="mt-2 font-bold text-zinc-100">Graphite Sketchbook</h3>
+          <p class="mt-2 text-xs text-zinc-400">Media: Pensil grafit 2B &amp; 6B di buku sketsa harian.</p>
+        </div>
+        <div class="sigil-card p-5">
+          <p class="font-mono-tech text-[10px] text-zinc-500 uppercase">RELIC_03 // FISIK</p>
+          <h3 class="mt-2 font-bold text-zinc-100">Brush Pen Ornament</h3>
+          <p class="mt-2 text-xs text-zinc-400">Media: Tinta kuas hitam murni di atas kertas katun 200gsm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT METHODS -->
+    <section id="payment" class="py-12 border-t border-zinc-800/80">
+      <div class="mb-8">
+        <p class="font-mono-tech text-[11

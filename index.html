@@ -365,10 +365,6 @@
                     </p>
                 </div>
 
-                <!-- Interactive Switchers: Medium & Style -->
-                <div class="flex flex-wrap gap-3 font-mono text-xs">
-                    <!-- Style Switcher -->
-                    <div class="inline-flex p-1 bg-charcoalGrunge border border-white/20 clip-cyber-sm">
                 <!-- Interactive Switchers: Digital Only & Style -->
                 <div class="flex flex-wrap gap-3 font-mono text-xs items-center">
                     <!-- Style Switcher (Digital Only) -->
@@ -892,541 +888,269 @@
         </div>
     </section>
 
-    <!-- 6. INTERACTIVE COMMISSION ESTIMATOR & ORDER FORM -->
-    <section id="order" class="py-24 bg-charcoalGrunge/75 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="font-mono text-xs text-cyberCyan tracking-widest block mb-2">[05 // ORDER_TERMINAL]</span>
-                <h2 class="font-sigil text-3xl sm:text-4xl lg:text-5xl font-black chrome-text">
-                    KALKULATOR &amp; FORM ORDER
-                </h2>
-                <p class="text-chromeSilver/75 text-sm mt-2">
-                    Atur spesifikasi pesananmu untuk melihat total biaya otomatis, lalu buat tiket order instan untuk dikirim ke kontak seniman.
-                </p>
+    <!-- 6. KALKULATOR & FORM ORDER -->
+    <style>
+        .fld{width:100%;padding:.75rem 1rem;background:#111115;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.75rem;outline:none}
+        .fld:focus{border-color:#dc2626}
+        .lbl{display:block;font-size:11px;color:#a1a1aa;margin-bottom:.375rem}
+        .opt{display:flex;align-items:center;gap:.6rem;padding:.75rem;background:#111115;border:1px dashed rgba(255,255,255,.2);font-size:.75rem;cursor:pointer}
+        .opt input{accent-color:#dc2626;width:1rem;height:1rem;flex-shrink:0}
+        .opt b{margin-left:auto;color:#ef4444}
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+    <section id="order" class="py-24 bg-charcoalGrunge/75 border-t border-white/10 scroll-mt-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="font-sigil text-3xl sm:text-4xl lg:text-5xl font-black chrome-text">KALKULATOR &amp; FORM ORDER</h2>
+                <p class="text-chromeSilver/75 text-sm mt-3">Atur pesananmu, cek estimasinya, lalu kirim langsung ke NATCAT.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Column: Live Price Estimator Panel -->
-                    <!-- Medium Locked to Digital Only -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-mono">
+                <!-- Kiri: kalkulator -->
+                <div class="lg:col-span-5 min-w-0 bg-voidBlack border border-white/20 p-5 sm:p-6 space-y-4">
                     <div>
-                        <label class="block text-[11px] text-chromeSilver mb-1.5">02. MEDIUM (TERKUNCI)</label>
-                        <div class="w-full px-3.5 py-3 bg-charcoalGrunge border border-cyberCyan/40 text-xs text-cyberCyan font-bold flex items-center justify-between">
-                            <span>Digital Artwork (PNG 300 DPI)</span>
-                            <span class="text-[10px] text-chromeSilver">LOCKED</span>
-                        </div>
-                    </div>
-
-                    <!-- Tier Select -->
-                    <div>
-                        <label for="order-tier" class="block text-[11px] text-chromeSilver mb-1.5">01. TIER KOMISI</label>
-                        <select id="order-tier" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
-                            <option value="chibi">CHIBI — Rp 65.000 (Base)</option>
-                            <option value="bust">BUST UP — Rp 70.000 (Base)</option>
-                            <option value="half" selected>HALF BODY — Rp 90.000 (Base)</option>
-                            <option value="full">FULL BODY — Rp 140.000 (Base)</option>
+                        <label for="order-tier" class="lbl">Tier komisi</label>
+                        <select id="order-tier" class="fld calc">
+                            <option value="chibi">Chibi</option>
+                            <option value="bust">Bust Up</option>
+                            <option value="half" selected>Half Body</option>
+                            <option value="full">Full Body</option>
                         </select>
                     </div>
-
-                    <!-- Medium Select -->
                     <div>
-                        <label for="order-medium" class="block text-[11px] text-chromeSilver mb-1.5">02. MEDIUM</label>
-                        <select id="order-medium" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
-                            <option value="digital">Digital Artwork (PNG 300 DPI)</option>
-                            <option value="tradisional">Tradisional (+Rp 40.000 / Cat Air &amp; Tinta)</option>
+                        <label for="order-style" class="lbl">Gaya rendering</label>
+                        <select id="order-style" class="fld">
+                            <option value="full">Full Render (100%)</option>
+                            <option value="flat">Flat Color (75%)</option>
+                            <option value="sketch">Sketch / Lineart (50%)</option>
                         </select>
                     </div>
-
-                    <!-- Style Select -->
+                    <p class="text-[11px] text-cyberCyan">Medium: Digital (PNG 300 DPI)</p>
+                    <label class="opt"><input type="checkbox" id="addon-char" class="calc">Karakter tambahan<b>+80%</b></label>
                     <div>
-                        <label for="order-style" class="block text-[11px] text-chromeSilver mb-1.5">03. GAYA RENDERING</label>
-                        <select id="order-style" onchange="calculateTotal()" class="w-full px-3.5 py-3 bg-charcoalGrunge border border-white/25 focus:border-bloodCrimson text-xs text-white outline-none">
-                            <option value="full">Full Render (100% — Detail Penuh)</option>
-                            <option value="flat">Flat Color (75% — Warna Solid)</option>
-                            <option value="sketch">Sketch / Lineart (50% — Sketsa Bersih)</option>
+                        <label for="addon-bg" class="lbl">Background kompleks</label>
+                        <select id="addon-bg" class="fld calc">
+                            <option value="0">Tidak pakai</option>
+                            <option value="10000">Ringan (+Rp 10.000)</option>
+                            <option value="30000">Sedang (+Rp 30.000)</option>
+                            <option value="60000">Detail (+Rp 60.000)</option>
                         </select>
                     </div>
+                    <label class="opt"><input type="checkbox" id="addon-comm" class="calc">Commercial use<b>×2</b></label>
+                    <label class="opt"><input type="checkbox" id="addon-rush" class="calc">Rush order (&lt;3 hari)<b>+50%</b></label>
 
-                    <!-- Toggles / Add-ons -->
-                    <div class="space-y-2.5 pt-1">
-                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-cyberCyan cursor-pointer text-xs">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" id="addon-char" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
-                                <span>+ Karakter Tambahan</span>
-                            </span>
-                            <span class="text-crimsonBright font-bold">+80%</span>
-                        </label>
-                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-cyberCyan cursor-pointer text-xs">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" id="addon-bg" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
-                                <span>+ Background Kompleks</span>
-                            </span>
-                            <span class="text-cyberCyan font-bold">+Rp 100.000</span>
-                        </label>
-                        <label class="flex items-center justify-between p-3 bg-charcoalGrunge border border-dashed border-white/20 hover:border-bloodCrimson cursor-pointer text-xs">
-                            <span class="flex items-center gap-2.5">
-                                <input type="checkbox" id="addon-comm" onchange="calculateTotal()" class="accent-bloodCrimson w-4 h-4">
-                                <span>+ Commercial Use</span>
-                            </span>
-                            <span class="text-crimsonBright font-bold">×2 Total</span>
-                        </label>
-                    </div>
-
-                    <!-- Total Readout Box -->
-                    <div class="bg-charcoalGrunge border-2 border-bloodCrimson p-4 clip-cyber-sm text-center mt-2">
-                        <span class="text-[10px] text-chromeSilver block tracking-widest">ESTIMASI TOTAL BIAYA</span>
-                        <span id="total-price-display" class="text-3xl font-bold text-crimsonBright block mt-1">Rp 90.000</span>
-                        <span id="dp-display" class="text-[10px] text-cyberCyan block mt-1">DP 50% (Setelah Sketsa): Rp 45.000</span>
+                    <div class="border-2 border-bloodCrimson p-4" aria-live="polite">
+                        <ul id="price-breakdown" class="text-[11px] text-chromeSilver space-y-1 pb-3 mb-3 border-b border-white/10"></ul>
+                        <span class="lbl">Estimasi total</span>
+                        <span id="total-price-display" class="text-3xl font-bold text-crimsonBright block">Rp 90.000</span>
+                        <span id="dp-display" class="text-[11px] text-cyberCyan block mt-1"></span>
                     </div>
                 </div>
 
-                <!-- Right Column: Order Form -->
-                <div class="lg:col-span-7">
-                    <form id="commission-order-form" class="bg-voidBlack border border-white/20 p-6 sm:p-8 clip-cyber space-y-5 font-mono">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
-                            <span class="text-white font-bold">TRANSMISSION_BRIEF.FORM</span>
-                            <span class="text-chromeSilver/60">* WAJIB DIISI</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="client-name" class="block text-[11px] text-chromeSilver mb-1.5">NAMA / USERNAME *</label>
-                                <input type="text" id="client-name" required placeholder="Contoh: Kuro / @username" class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors">
-                            </div>
-                            <div>
-                                <label for="client-contact" class="block text-[11px] text-chromeSilver mb-1.5">KONTAK (EMAIL / DISCORD / IG) *</label>
-                                <input type="text" id="client-contact" required placeholder="Discord: kuro#1234 / email" class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="client-ref" class="block text-[11px] text-chromeSilver mb-1.5">DESKRIPSI &amp; LINK REFERENSI KARYA *</label>
-                            <textarea id="client-ref" rows="5" required placeholder="Jelaskan karakter, ekspresi, pose, palet warna, ornamen sigil, serta cantumkan link referensi (Imgur / Drive / Pinterest)..." class="w-full px-4 py-3 bg-charcoalGrunge border border-white/20 focus:border-bloodCrimson text-xs text-white outline-none transition-colors"></textarea>
-                        </div>
-
-                        <!-- T&C Checkbox -->
-                        <label class="flex items-start gap-3 p-3.5 bg-charcoalGrunge/70 border border-white/15 text-xs cursor-pointer hover:border-bloodCrimson/60 transition-colors">
-                            <input type="checkbox" id="agree-tc" required class="mt-0.5 accent-bloodCrimson w-4 h-4 shrink-0">
-                            <span class="text-chromeSilver/90 font-display text-xs leading-relaxed">
-                                Saya telah membaca dan menyetujui <a href="#tc" class="text-cyberCyan underline hover:text-white">Terms &amp; Conditions (T&amp;C)</a> serta batasan <a href="#do-dont" class="text-cyberCyan underline hover:text-white">Do &amp; Don'ts</a> yang berlaku.
-                            </span>
-                        </label>
-
-                        <button type="submit" data-scramble="BUAT TIKET ORDER" class="cyber-btn magnetic-btn clip-cyber w-full py-4 bg-bloodCrimson hover:bg-crimsonBright text-white font-bold text-xs sm:text-sm tracking-widest flex items-center justify-center gap-3 cursor-pointer shadow-[0_0_25px_rgba(220,38,38,0.4)]">
-                            <span>†</span>
-                            <span class="btn-text">BUAT TIKET ORDER</span>
-                            <i data-lucide="file-text" class="w-4 h-4"></i>
-                        </button>
-                    </form>
-                </div>
+                <!-- Kanan: form (Formspree) -->
+                <form id="commission-order-form" action="https://formspree.io/f/mnpvwoon" method="POST" class="lg:col-span-7 min-w-0 bg-voidBlack border border-white/20 p-5 sm:p-8 space-y-5">
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div><label for="client-name" class="lbl">Nama / username *</label><input id="client-name" name="nama" required class="fld" placeholder="Kuro"></div>
+                        <div><label for="client-email" class="lbl">Email *</label><input id="client-email" name="email" type="email" required class="fld" placeholder="kamu@email.com"></div>
+                    </div>
+                    <div><label for="client-contact" class="lbl">Discord / Instagram (opsional)</label><input id="client-contact" name="kontak_lain" class="fld" placeholder="@username"></div>
+                    <div><label for="client-ref" class="lbl">Deskripsi &amp; link referensi *</label><textarea id="client-ref" name="deskripsi" rows="7" required class="fld" placeholder="Karakter, ekspresi, pose, warna, link Drive / Pinterest"></textarea></div>
+                    <label class="opt !items-start"><input type="checkbox" name="setuju_tc" required><span>Saya setuju dengan <a href="#tc" class="text-cyberCyan underline">T&amp;C</a> dan <a href="#do-dont" class="text-cyberCyan underline">Do &amp; Don'ts</a>.</span></label>
+                    <p id="form-error" class="hidden text-xs text-crimsonBright" role="alert"></p>
+                    <button type="submit" id="submit-btn" class="cyber-btn clip-cyber w-full py-4 bg-bloodCrimson hover:bg-crimsonBright text-white font-bold text-sm disabled:opacity-50">† KIRIM ORDER</button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- 7. FOOTER -->
     <footer class="py-10 bg-voidBlack border-t border-white/10 font-mono text-xs text-chromeSilver/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-center md:text-left">
-                <p class="text-white font-bold tracking-widest">† NATCAT STUDIO †</p>
-                <p class="mt-1 text-[11px]">&copy; 2026 All Rights Reserved. Cybersigilism × Dark Grunge Edition.</p>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-5">
+            <p>&copy; 2026 NATCAT Studio</p>
+            <div class="flex gap-5">
+                <a href="https://instagram.com/b0mbduar" target="_blank" rel="noopener noreferrer" class="hover:text-crimsonBright">INSTAGRAM</a>
+                <a href="https://discordapp.com/users/1389288966980894813" target="_blank" rel="noopener noreferrer" class="hover:text-white">DISCORD</a>
             </div>
-
-            <div class="flex flex-wrap justify-center items-center gap-4">
-                <a href="https://instagram.com/b0mbduar" target="_blank" rel="noopener noreferrer" class="hover:text-crimsonBright transition-colors">INSTAGRAM</a>
-                <span>//</span>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyberCyan transition-colors">X / TWITTER</a>
-                <span>//</span>
-                <a href="https://discordapp.com/users1389288966980894813" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">DISCORD</a>
-            </div>
-
-            <!-- Back to Top Sigil Button -->
-            <a href="#top" data-scramble="TOP ↑" class="cyber-btn magnetic-btn clip-cyber-sm px-4 py-2 bg-charcoalGrunge border border-white/25 hover:border-bloodCrimson text-chromeLight hover:text-white flex items-center gap-2">
-                <span class="btn-text">TOP ↑</span>
-            </a>
+            <a href="#top" class="hover:text-white">TOP ↑</a>
         </div>
     </footer>
 
-    <!-- ORDER CONFIRMATION TICKET MODAL -->
-    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/90 backdrop-blur-md opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
-        <div id="order-modal-panel" class="bg-charcoalGrunge border-2 border-bloodCrimson max-w-lg w-full clip-cyber shadow-2xl transform scale-95 transition-transform duration-300 font-mono">
-            <!-- Modal Header -->
-            <div class="bg-voidBlack px-5 py-3.5 border-b border-bloodCrimson/40 flex items-center justify-between text-xs">
-                <span class="text-crimsonBright font-bold flex items-center gap-2">
-                    <span class="w-2 h-2 bg-crimsonBright animate-ping"></span>
-                    ORDER_TICKET_GENERATED
-                </span>
-                <button onclick="closeOrderModal()" class="cyber-btn px-2.5 py-1 bg-abyssPanel hover:bg-bloodCrimson text-chromeLight hover:text-white border border-white/20 cursor-pointer">
-                    [✕]
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-6 space-y-4">
-                <div class="text-center pb-3 border-b border-dashed border-white/15">
-                    <span class="text-[10px] text-chromeSilver block">KODE TIKET PEMESANAN</span>
-                    <h3 id="ticket-id" class="text-xl sm:text-2xl font-bold text-cyberCyan tracking-wider mt-1">#SIGIL-ORDER-0000</h3>
-                </div>
-
-                <pre id="ticket-summary-text" class="bg-voidBlack border border-white/15 p-4 text-[11px] sm:text-xs text-chromeLight whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto"></pre>
-
-                <p class="text-[11px] text-chromeSilver/80 font-display text-center">
-                    Salin ringkasan tiket di atas, lalu kirimkan ke <strong>Instagram / Discord / Email</strong> NATCAT untuk konfirmasi antrean slot.
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                    <button id="copy-ticket-btn" onclick="copyTicketText()" data-scramble="SALIN TIKET ORDER" class="cyber-btn magnetic-btn clip-cyber-sm flex-1 py-3 bg-cyberCyan hover:bg-cyberCyanLight text-voidBlack font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span class="btn-text">SALIN TIKET ORDER</span>
-                    </button>
-                    <button onclick="closeOrderModal()" class="cyber-btn clip-cyber-sm px-5 py-3 bg-abyssPanel hover:bg-white/10 text-chromeLight border border-white/20 text-xs cursor-pointer">
-                        TUTUP
-                    </button>
-                </div>
-                <p id="copy-feedback" class="hidden text-center text-[11px] text-cyberCyan font-bold">✓ Berhasil disalin ke clipboard!</p>
+    <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-voidBlack/90" role="dialog" aria-modal="true" aria-labelledby="ticket-id">
+        <div class="bg-charcoalGrunge border-2 border-bloodCrimson max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 font-mono">
+            <p class="text-xs text-cyberCyan">✓ Order terkirim. NATCAT akan menghubungimu.</p>
+            <h3 id="ticket-id" class="text-xl font-bold text-white"></h3>
+            <pre id="ticket-summary-text" class="bg-voidBlack p-4 text-xs whitespace-pre-wrap break-words max-h-60 overflow-y-auto"></pre>
+            <div class="flex gap-3">
+                <button type="button" id="copy-ticket-btn" class="flex-1 py-3 bg-cyberCyan text-voidBlack font-bold text-xs">SALIN TIKET</button>
+                <button type="button" id="close-modal-btn" class="px-5 py-3 border border-white/20 text-xs">TUTUP</button>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT: AUDIO API, MAGNETIC PULL, SCRAMBLE, PRICELIST & ORDER ENGINE -->
     <script>
-        // ==========================================
-        // 1. WEB AUDIO API MECHANICAL SFX
-        // ==========================================
-        let soundEnabled = false;
-        let audioCtx = null;
+    const $ = id => document.getElementById(id);
+    const basePrices = { chibi: 65000, bust: 70000, half: 90000, full: 140000 };
+    const styleMultipliers = { full: 1, flat: 0.75, sketch: 0.5 };
+    const formatIDR = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    const selected = id => $(id).options[$(id).selectedIndex].text;
 
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
+    // Kalkulator
+    function calculateTotal() {
+        const base = basePrices[$('order-tier').value] * styleMultipliers[$('order-style').value];
+        const rows = [[selected('order-tier') + ', ' + selected('order-style'), base]];
+        let total = base;
+        const add = (label, value) => { rows.push([label, value]); total += value; };
+        if ($('addon-char').checked) add('Karakter tambahan', base * 0.8);
+        if (+$('addon-bg').value) add('Background', +$('addon-bg').value);
+        if ($('addon-comm').checked) add('Commercial use', total);
+        if ($('addon-rush').checked) add('Rush order', total * 0.5);
+        $('price-breakdown').innerHTML = rows.map(([l, v]) => `<li class="flex justify-between gap-3"><span>${l}</span><span class="shrink-0">${formatIDR(v)}</span></li>`).join('');
+        $('total-price-display').textContent = formatIDR(total);
+        $('dp-display').textContent = 'DP 50% setelah sketsa: ' + formatIDR(total / 2);
+        return { rows, total };
+    }
 
-        function toggleSoundFX() {
-            soundEnabled = !soundEnabled;
-            const led = document.getElementById('audio-led');
-            const label = document.getElementById('audio-label');
-            if (soundEnabled) {
-                initAudio();
-                led.classList.remove('bg-chromeSilver/40');
-                led.classList.add('bg-cyberCyan', 'shadow-[0_0_8px_#06b6d4]');
-                label.textContent = 'SFX: ON';
-                playCyberClick(680, 0.08);
-            } else {
-                led.classList.add('bg-chromeSilver/40');
-                led.classList.remove('bg-cyberCyan', 'shadow-[0_0_8px_#06b6d4]');
-                label.textContent = 'SFX: OFF';
-            }
-        }
-
-        function playCyberHover() {
-            if (!soundEnabled) return;
-            try {
-                initAudio();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(940, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(420, audioCtx.currentTime + 0.045);
-                gain.gain.setValueAtTime(0.032, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.05);
-            } catch (e) {}
-        }
-
-        function playCyberClick(freq = 320, duration = 0.09) {
-            if (!soundEnabled) return;
-            try {
-                initAudio();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + duration);
-                gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
-        }
-
-        // ==========================================
-        // 2. MAGNETIC PULL, SCRAMBLE & RIPPLE
-        // ==========================================
-        const sigilGlyphs = '†‡§∆⌖//01';
-
-        function scrambleElementText(btn) {
-            const targetEl = btn.querySelector('.btn-text') || btn;
-            const originalText = btn.dataset.scramble || targetEl.textContent.trim();
-            if (!btn.dataset.scramble) btn.dataset.scramble = originalText;
-
-            let iteration = 0;
-            clearInterval(btn._scrambleInterval);
-
-            btn._scrambleInterval = setInterval(() => {
-                targetEl.textContent = originalText
-                    .split('')
-                    .map((char, idx) => {
-                        if (char === ' ') return ' ';
-                        if (idx < iteration) return originalText[idx];
-                        return sigilGlyphs[Math.floor(Math.random() * sigilGlyphs.length)];
-                    })
-                    .join('');
-
-                if (iteration >= originalText.length) {
-                    clearInterval(btn._scrambleInterval);
-                    targetEl.textContent = originalText;
-                }
-                iteration += 0.65;
-            }, 24);
-        }
-
-        function createRipple(e, btn) {
-            const rect = btn.getBoundingClientRect();
-            const ripple = document.createElement('span');
-            const diameter = Math.max(rect.width, rect.height);
-            ripple.style.width = ripple.style.height = `${diameter}px`;
-            ripple.style.left = `${e.clientX - rect.left - diameter / 2}px`;
-            ripple.style.top = `${e.clientY - rect.top - diameter / 2}px`;
-            ripple.classList.add('btn-ripple');
-            btn.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 600);
-        }
-
-        function bindInteractiveButtons() {
-            document.querySelectorAll('.cyber-btn').forEach(btn => {
-                if (btn.dataset.bound === 'true') return;
-                btn.dataset.bound = 'true';
-
-                btn.addEventListener('mouseenter', () => {
-                    playCyberHover();
-                    if (btn.dataset.scramble) scrambleElementText(btn);
-                });
-
-                btn.addEventListener('click', (e) => {
-                    playCyberClick(360, 0.085);
-                    createRipple(e, btn);
-                });
-
-                if (btn.classList.contains('magnetic-btn')) {
-                    btn.addEventListener('mousemove', (e) => {
-                        const rect = btn.getBoundingClientRect();
-                        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
-                        const y = (e.clientY - rect.top - rect.height / 2) * 0.26;
-                        btn.style.transform = `translate(${x}px, ${y}px)`;
-                    });
-                    btn.addEventListener('mouseleave', () => {
-                        btn.style.transform = 'translate(0px, 0px)';
-                    });
-                }
-            });
-        }
-
-        // Cursor Telemetry
-        document.addEventListener('mousemove', (e) => {
-            const el = document.getElementById('cursor-telemetry');
-            if (el) {
-                el.textContent = `POS: [${String(e.clientX).padStart(4, '0')}, ${String(e.clientY).padStart(4, '0')}]`;
-            }
+    function setPricelistStyle(style) {
+        document.querySelectorAll('.pstyle-btn').forEach(b => {
+            const on = b.dataset.pstyle === style;
+            b.classList.toggle('bg-bloodCrimson', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('text-chromeSilver', !on);
+            b.setAttribute('aria-pressed', on);
         });
+        for (const tier in basePrices) $('price-' + tier).textContent = formatIDR(basePrices[tier] * styleMultipliers[style]);
+        $('order-style').value = style;
+        calculateTotal();
+    }
 
-        // ==========================================
-        // 3. PRICELIST SWITCHERS & REAL-TIME CALC
-        // ==========================================
-      const basePrices = {
-    chibi: 65000,
-    bust: 70000,
-    half: 90000,
-    full: 140000
-};
+    function selectTierAndOrder(tier) {
+        $('order-tier').value = tier;
+        calculateTotal();
+        $('order').scrollIntoView({ behavior: 'smooth' });
+    }
 
-        };
-        const styleMultipliers = {
-            full: 1,
-            flat: 0.75,
-            sketch: 0.5
-        };
+    document.querySelectorAll('.calc').forEach(el => el.addEventListener('change', calculateTotal));
+    $('order-style').addEventListener('change', e => setPricelistStyle(e.target.value));
 
-        let activePricelistStyle = 'full';
+    // Kirim ke Formspree
+    $('commission-order-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const form = e.target, btn = $('submit-btn'), error = $('form-error');
+        if (btn.disabled) return;
+        const code = '#SIGIL-' + Date.now().toString(36).toUpperCase().slice(-6);
+        const { rows, total } = calculateTotal();
+        const data = new FormData(form);
+        const rincian = rows.map(([l, v]) => `${l}: ${formatIDR(v)}`).join('\n');
+        data.append('_subject', 'Order komisi ' + code);
+        data.append('tiket', code);
+        data.append('rincian', rincian);
+        data.append('estimasi_total', formatIDR(total));
+        const summary = `NATCAT ORDER ${code}\nNama: ${data.get('nama')}\nEmail: ${data.get('email')}\nKontak lain: ${data.get('kontak_lain') || '-'}\n\n${rincian}\nTotal: ${formatIDR(total)}\n\n${data.get('deskripsi')}`;
 
-        function formatIDR(num) {
-            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
-        }
-
-        function updatePricelistCards() {
-            const mult = styleMultipliers[activePricelistStyle];
-
-            document.getElementById('price-chibi').textContent = formatIDR(basePrices.chibi * mult);
-            document.getElementById('price-bust').textContent = formatIDR(basePrices.bust * mult);
-            document.getElementById('price-half').textContent = formatIDR(basePrices.half * mult);
-            document.getElementById('price-full').textContent = formatIDR(basePrices.full * mult);
-        }
-
-        function setPricelistStyle(style) {
-            activePricelistStyle = style;
-            document.querySelectorAll('.pstyle-btn').forEach(btn => {
-                if (btn.dataset.pstyle === style) {
-                    btn.classList.add('bg-bloodCrimson', 'text-white');
-                    btn.classList.remove('text-chromeSilver');
-                } else {
-                    btn.classList.remove('bg-bloodCrimson', 'text-white');
-                    btn.classList.add('text-chromeSilver');
-                }
-            });
-            updatePricelistCards();
-            document.getElementById('order-style').value = style;
-            calculateTotal();
-        }
-
-        function selectTierAndOrder(tier) {
-            document.getElementById('order-tier').value = tier;
-            calculateTotal();
-            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function calculateTotal() {
-            const tier = document.getElementById('order-tier').value;
-            const style = document.getElementById('order-style').value;
-            const addChar = document.getElementById('addon-char').checked;
-            const addBg = document.getElementById('addon-bg').checked;
-            const addComm = document.getElementById('addon-comm').checked;
-
-            let subtotal = basePrices[tier] * styleMultipliers[style];
-            if (addChar) subtotal += (basePrices[tier] * styleMultipliers[style]) * 0.8;
-            if (addBg) subtotal += 100000;
-            if (addComm) subtotal *= 2;
-
-            document.getElementById('total-price-display').textContent = formatIDR(subtotal);
-            document.getElementById('dp-display').textContent = `DP 50% (Setelah Sketsa): ${formatIDR(subtotal * 0.5)}`;
-            return subtotal;
-        }
-
-        // ==========================================
-        // 4. T&C ACCORDION
-        // ==========================================
-        function toggleAccordion(btn) {
-            const item = btn.closest('.accordion-item');
-            const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
-            if (!isOpen) item.classList.add('open');
-        }
-
-        // ==========================================
-        // 5. ORDER TICKET MODAL & COPY
-        // ==========================================
-        document.getElementById('commission-order-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            playCyberClick(640, 0.14);
-
-            const ticketCode = '#SIGIL-ORDER-' + Math.floor(1000 + Math.random() * 9000);
-            const name = document.getElementById('client-name').value.trim();
-            const contact = document.getElementById('client-contact').value.trim();
-            const ref = document.getElementById('client-ref').value.trim();
-            const tierLabel = document.getElementById('order-tier').options[document.getElementById('order-tier').selectedIndex].text;
-            const mediumLabel = 'Digital Artwork (PNG 300 DPI)';
-            const styleLabel = document.getElementById('order-style').options[document.getElementById('order-style').selectedIndex].text;
-
-            const addons = [];
-            if (document.getElementById('addon-char').checked) addons.push('Karakter Tambahan (+80%)');
-            if (document.getElementById('addon-bg').checked) addons.push('Background Kompleks (+Rp 100.000)');
-            if (document.getElementById('addon-comm').checked) addons.push('Commercial Use (2x Harga)');
-
-            const total = document.getElementById('total-price-display').textContent;
-
-            const summary = `† NATCAT // COMMISSION ORDER †
-ID Tiket   : ${ticketCode}
-Pemesan    : ${name}
-Kontak     : ${contact}
------------------------------------
-Tier       : ${tierLabel}
-Medium     : ${mediumLabel}
-Rendering  : ${styleLabel}
-Add-ons    : ${addons.length ? addons.join(', ') : 'Tidak ada'}
-Est. Total : ${total}
------------------------------------
-Deskripsi & Referensi:
-${ref}
-
-[✓] Telah menyetujui Do/Don'ts & T&C.`;
-
-            document.getElementById('ticket-id').textContent = ticketCode;
-            document.getElementById('ticket-summary-text').textContent = summary;
-            document.getElementById('copy-feedback').classList.add('hidden');
-
-            const modal = document.getElementById('order-modal');
-            const panel = document.getElementById('order-modal-panel');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            requestAnimationFrame(() => {
-                modal.classList.remove('opacity-0');
-                panel.classList.remove('scale-95');
-                panel.classList.add('scale-100');
-            });
+        btn.disabled = true;
+        btn.textContent = 'MENGIRIM...';
+        error.classList.add('hidden');
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            if (!res.ok) {
+                const body = await res.json().catch(() => ({}));
+                throw new Error(body.errors?.map(x => x.message).join(', ') || 'server menolak kiriman');
+            }
+            $('ticket-id').textContent = code;
+            $('ticket-summary-text').textContent = summary;
+            $('copy-ticket-btn').textContent = 'SALIN TIKET';
+            $('order-modal').classList.replace('hidden', 'flex');
             document.body.style.overflow = 'hidden';
-        });
-
-        function closeOrderModal() {
-            const modal = document.getElementById('order-modal');
-            const panel = document.getElementById('order-modal-panel');
-            modal.classList.add('opacity-0');
-            panel.classList.remove('scale-100');
-            panel.classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
-            }, 260);
+            $('close-modal-btn').focus();
+            form.reset();
+        } catch (err) {
+            error.textContent = `Order belum terkirim (${err.message}). Isianmu masih ada, coba lagi atau hubungi lewat Instagram.`;
+            error.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '† KIRIM ORDER';
         }
+    });
 
-        function copyTicketText() {
-            const text = document.getElementById('ticket-summary-text').textContent;
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                document.getElementById('copy-feedback').classList.remove('hidden');
-                playCyberClick(780, 0.08);
-            } catch (err) {}
-            document.body.removeChild(textarea);
-        }
+    // Modal
+    function closeOrderModal() {
+        $('order-modal').classList.replace('flex', 'hidden');
+        document.body.style.overflow = '';
+    }
+    $('close-modal-btn').onclick = closeOrderModal;
+    $('order-modal').onclick = e => { if (e.target.id === 'order-modal') closeOrderModal(); };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOrderModal(); });
+    $('copy-ticket-btn').onclick = async e => {
+        const btn = e.currentTarget;
+        try {
+            await navigator.clipboard.writeText($('ticket-summary-text').textContent);
+            btn.textContent = 'TERSALIN ✓';
+        } catch { btn.textContent = 'Blok teks lalu salin manual'; }
+    };
 
-        // Modal close listeners
-        document.getElementById('order-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'order-modal') closeOrderModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !document.getElementById('order-modal').classList.contains('hidden')) {
-                closeOrderModal();
-            }
-        });
+    // Accordion, menu, SFX
+    function toggleAccordion(btn) {
+        const item = btn.closest('.accordion-item'), open = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+        item.classList.toggle('open', !open);
+    }
+    $('mobile-menu-btn').onclick = () => $('mobile-menu').classList.toggle('hidden');
+    document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => $('mobile-menu').classList.add('hidden')));
 
-        // Mobile Drawer
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+    let soundEnabled = false, audioCtx;
+    function beep(freq, dur = 0.07) {
+        if (!soundEnabled) return;
+        audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx.resume();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime;
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(freq, t);
+        o.frequency.exponentialRampToValueAtTime(90, t + dur);
+        g.gain.setValueAtTime(0.05, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t);
+        o.stop(t + dur);
+    }
+    function toggleSoundFX() {
+        soundEnabled = !soundEnabled;
+        $('audio-led').classList.toggle('bg-cyberCyan', soundEnabled);
+        $('audio-led').classList.toggle('bg-chromeSilver/40', !soundEnabled);
+        $('audio-label').textContent = 'SFX: ' + (soundEnabled ? 'ON' : 'OFF');
+        beep(680);
+    }
+
+    // Efek tombol: magnetic + scramble
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.cyber-btn').forEach(btn => {
+        btn.addEventListener('click', () => beep(360));
+        if (calm) return;
+        btn.addEventListener('mouseenter', () => {
+            const el = btn.querySelector('.btn-text'), text = btn.dataset.scramble;
+            if (!el || !text) return;
+            let i = 0;
+            clearInterval(btn._t);
+            btn._t = setInterval(() => {
+                el.textContent = [...text].map((c, n) => c === ' ' || n < i ? c : '†‡§∆⌖//01'[Math.random() * 9 | 0]).join('');
+                if (i >= text.length) clearInterval(btn._t);
+                i += 0.65;
+            }, 24);
         });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.add('hidden');
+        if (btn.classList.contains('magnetic-btn')) {
+            btn.addEventListener('mousemove', e => {
+                const r = btn.getBoundingClientRect();
+                btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.26}px)`;
             });
-        });
+            btn.addEventListener('mouseleave', () => btn.style.transform = '');
+        }
+    });
+    document.addEventListener('mousemove', e => {
+        const el = $('cursor-telemetry');
+        if (el) el.textContent = `POS: [${String(e.clientX).padStart(4, '0')}, ${String(e.clientY).padStart(4, '0')}]`;
+    });
 
-        // Init
-        window.addEventListener('DOMContentLoaded', () => {
-            updatePricelistCards();
-            calculateTotal();
-            bindInteractiveButtons();
-            lucide.createIcons();
-        });
+    setPricelistStyle('full');
+    window.lucide?.createIcons();
     </script>
 </body>
 </html>
